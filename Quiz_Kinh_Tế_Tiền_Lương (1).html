@@ -1,0 +1,1538 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="briefing">
+  <title>Ôn tập &amp; Thi thử — Kinh Tế Tiền Lương</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Briefing style tokens */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #1e6b48;
+      --on-positive: #ffffff;
+      --positive-bg: #ebf6f0;
+      --positive-border: #8ec9ab;
+      --error-bg: #fdf1f0;
+      --error-border: #efb6b0;
+      --warning: #8a5a00;
+      --warning-bg: #fef7e6;
+      --focus: #1f4e5f;
+
+      /* Typography */
+      --font-headline: 'Source Serif 4', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Type scale for Focused Tool */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+    }
+    header { position: static !important; }
+    button, input, select { font-family: inherit; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Main container */
+    .app-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+    .app-shell * { min-width: 0; }
+
+    /* Header / Dossier bar */
+    .dossier-header {
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-md);
+    }
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .main-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.12;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      margin: var(--space-xs) 0 0 0;
+    }
+
+    /* Control Deck: Mode Switcher + KPI Strip */
+    .control-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+    .panel-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .panel-label {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: var(--space-sm);
+      display: block;
+    }
+
+    /* Mode buttons */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .mode-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .mode-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .mode-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .mode-btn-title {
+      font-weight: 700;
+      font-size: var(--body-size);
+    }
+    .mode-btn-desc {
+      font-size: var(--label-size);
+      opacity: 0.85;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      font-size: var(--body-size);
+      font-weight: 600;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-danger-armed {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+
+    /* Stats / Score Strip */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+      height: 100%;
+    }
+    .stat-tile {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .stat-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .stat-value {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      line-height: 1.2;
+      margin-top: var(--space-xs);
+    }
+    .stat-sub {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      margin-top: var(--space-xs);
+    }
+
+    /* Progress bar + Filter bar */
+    .status-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: 0 0 var(--rounded) var(--rounded);
+    }
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      flex: 1 1 280px;
+    }
+    .progress-track {
+      flex: 1;
+      height: 8px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .progress-text {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+      white-space: nowrap;
+    }
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .filter-chip {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 600;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      cursor: pointer;
+    }
+    .filter-chip.active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+
+    /* Main Workspace Layout: Questions + Sidebar Map */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 260px;
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Questions Column (6 per page) */
+    .questions-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .question-card {
+      container-type: inline-size;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      transition: border-color var(--dur-short) var(--ease-out);
+    }
+    .question-card.answered-correct {
+      border-left: 4px solid var(--positive);
+    }
+    .question-card.answered-wrong {
+      border-left: 4px solid var(--error);
+    }
+    .q-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .q-index-group {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .q-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: 2px 8px;
+      border-radius: var(--badge-radius);
+    }
+    .q-source-id {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .q-status-badge {
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: var(--badge-radius);
+    }
+    .q-status-badge.correct {
+      background: var(--positive-bg);
+      color: var(--positive);
+    }
+    .q-status-badge.wrong {
+      background: var(--error-bg);
+      color: var(--error);
+    }
+    .q-text {
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md) 0;
+      line-height: 1.5;
+    }
+
+    /* Options Grid */
+    .options-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+    @container (min-width: 560px) {
+      .options-grid.two-col {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    .option-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      text-align: left;
+      color: var(--on-surface);
+      cursor: pointer;
+      font-size: var(--body-size);
+      line-height: 1.45;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+      box-shadow: inset 0 0 0 1px var(--secondary);
+    }
+    .option-btn:disabled {
+      cursor: default;
+    }
+    .option-letter {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--badge-radius);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      margin-top: 1px;
+    }
+    .option-btn.is-correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      box-shadow: inset 0 0 0 1px var(--positive);
+    }
+    .option-btn.is-correct .option-letter {
+      background: var(--positive);
+      color: var(--on-positive);
+    }
+    .option-btn.is-wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      box-shadow: inset 0 0 0 1px var(--error);
+    }
+    .option-btn.is-wrong .option-letter {
+      background: var(--error);
+      color: var(--on-error);
+    }
+    .option-btn.is-dimmed {
+      opacity: 0.68;
+    }
+
+    /* Instant Explanation Box */
+    .explanation-box {
+      margin-top: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border-left: 3px solid var(--secondary);
+      background: var(--surface-container);
+      font-size: var(--body-size);
+      animation: fadeSlide var(--dur-short) var(--ease-out);
+    }
+    .explanation-box.correct {
+      border-left-color: var(--positive);
+      background: var(--positive-bg);
+    }
+    .explanation-box.wrong {
+      border-left-color: var(--error);
+      background: var(--error-bg);
+    }
+    .exp-header {
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: var(--space-xs);
+    }
+    .explanation-box.correct .exp-header { color: var(--positive); }
+    .explanation-box.wrong .exp-header { color: var(--error); }
+    .exp-body {
+      color: var(--on-surface);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Pagination Bar */
+    .pagination-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .page-numbers {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .page-num-btn {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 var(--space-sm);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .page-num-btn:hover {
+      background: var(--surface-container);
+    }
+    .page-num-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .page-ellipsis {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      padding: 0 var(--space-xs);
+    }
+
+    /* Sidebar Navigator */
+    .sidebar-panel {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      padding: var(--space-md);
+      position: sticky;
+      top: var(--space-md);
+    }
+    .sidebar-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .sidebar-sub {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-md) 0;
+    }
+    .page-grid-nav {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .nav-page-pill {
+      min-height: 44px;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .nav-page-pill.current {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .nav-page-pill.all-done {
+      border-color: var(--positive);
+      background: var(--positive-bg);
+      color: var(--positive);
+    }
+    .nav-page-pill.current.all-done {
+      background: var(--positive);
+      color: var(--on-positive);
+    }
+    .legend-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-sm);
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+    .legend-dot.done { background: var(--positive); }
+    .legend-dot.current { background: var(--primary); }
+
+    .empty-state {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      text-align: center;
+    }
+    .empty-state p {
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-md) 0;
+    }
+
+    .source-footer {
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-md);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    @media (max-width: 900px) {
+      .control-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .workspace-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .sidebar-panel {
+        position: static;
+      }
+    }
+    @media (max-width: 640px) {
+      .app-shell {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .mode-tabs {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .stats-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .question-card {
+        padding: var(--space-md);
+      }
+      .pagination-bar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .page-numbers {
+        justify-content: center;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="dossier-header">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Kinh Tế Tiền Lương</span>
+          <span class="dossier-meta" id="bank-meta">NGÂN HÀNG CÂU HỎI NLTL.DOCX • 6 CÂU / TRANG</span>
+        </div>
+        <span class="dossier-meta" id="mode-indicator">CHẾ ĐỘ: ÔN THI (60 CÂU)</span>
+      </div>
+      <h1 class="main-title">Trắc nghiệm Kinh Tế Tiền Lương</h1>
+      <p class="standfirst">Luyện thi ngẫu nhiên 60 câu hoặc ôn tập toàn bộ câu hỏi kèm đáp án đúng và giải thích tức thì.</p>
+    </header>
+
+    <section class="control-grid" aria-label="Điều khiển chế độ và thống kê">
+      <div class="panel-card">
+        <span class="panel-label">Chọn chế độ làm bài</span>
+        <div class="mode-tabs" role="tablist" aria-label="Chế độ làm bài">
+          <button type="button" class="mode-btn active" id="btn-mode-exam" role="tab" aria-selected="true" onclick="switchMode('exam')">
+            <span class="mode-btn-title">Chế độ Ôn thi</span>
+            <span class="mode-btn-desc">Lấy ngẫu nhiên 60 câu hỏi (10 trang)</span>
+          </button>
+          <button type="button" class="mode-btn" id="btn-mode-review" role="tab" aria-selected="false" onclick="switchMode('review')">
+            <span class="mode-btn-title">Chế độ Ôn tập</span>
+            <span class="mode-btn-desc">Toàn bộ câu hỏi trong tài liệu</span>
+          </button>
+        </div>
+        <div class="toolbar-actions">
+          <button type="button" class="btn btn-primary" id="btn-new-exam" onclick="generateNewExam()">Tạo đề thi 60 câu mới</button>
+          <button type="button" class="btn" id="btn-reset" onclick="handleReset(this)">Làm lại chế độ hiện tại</button>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <span class="panel-label">Kết quả phiên hiện tại</span>
+        <div class="stats-grid">
+          <div class="stat-tile">
+            <span class="stat-label">Đã làm</span>
+            <span class="stat-value" id="stat-answered">0/60</span>
+            <span class="stat-sub" id="stat-pct-done">0% hoàn thành</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-label">Trả lời đúng</span>
+            <span class="stat-value" id="stat-correct">0</span>
+            <span class="stat-sub" id="stat-accuracy">Tỉ lệ: 0%</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-label">Điểm quy đổi</span>
+            <span class="stat-value" id="stat-score">0.0</span>
+            <span class="stat-sub">Thang điểm 10</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="status-strip">
+      <div class="progress-wrap">
+        <span class="progress-text" id="page-summary">Trang 1 / 10</span>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <span class="progress-text" id="done-summary">0 / 60 câu</span>
+      </div>
+      <div class="filter-group" role="group" aria-label="Lọc câu hỏi">
+        <button type="button" class="filter-chip active" id="filter-all" onclick="setFilter('all')">Tất cả</button>
+        <button type="button" class="filter-chip" id="filter-unanswered" onclick="setFilter('unanswered')">Chưa làm</button>
+        <button type="button" class="filter-chip" id="filter-wrong" onclick="setFilter('wrong')">Làm sai</button>
+      </div>
+    </div>
+
+    <div class="workspace-grid">
+      <main id="quiz-main">
+        <div class="questions-list" id="questions-container"></div>
+
+        <nav class="pagination-bar" aria-label="Phân trang câu hỏi" id="pagination-bar">
+          <button type="button" class="btn" id="btn-prev" onclick="changePage(currentPage - 1)">← Trang trước</button>
+          <div class="page-numbers" id="page-numbers"></div>
+          <button type="button" class="btn btn-primary" id="btn-next" onclick="changePage(currentPage + 1)">Trang sau →</button>
+        </nav>
+      </main>
+
+      <aside class="sidebar-panel" aria-label="Điều hướng nhanh theo trang">
+        <h2 class="sidebar-title">Chuyển trang nhanh</h2>
+        <p class="sidebar-sub">Mỗi trang gồm tối đa 6 câu hỏi liên tiếp.</p>
+        <div class="page-grid-nav" id="sidebar-pages"></div>
+        <div class="legend-list">
+          <div class="legend-item"><span class="legend-dot current"></span><span>Trang đang xem</span></div>
+          <div class="legend-item"><span class="legend-dot done"></span><span>Đã làm hết 6 câu của trang</span></div>
+        </div>
+      </aside>
+    </div>
+
+    <footer class="source-footer">
+      <span>Nguồn nội dung: Tài liệu ôn tập môn Kinh Tế Tiền Lương (NLTL.docx).</span>
+      <span>Tiến trình làm bài được tự động lưu trong phiên học.</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // Format: [sourceNo, question, [optA, optB, optC, optD], correctIdx (0-3), explanation]
+    const QUESTION_BANK = [
+      [1, `Trả lương cho người lao động căn cứ vào:`, [`Khả năng tài chính của doanh nghiệp khác`, `Thời gian làm việc thực tế`, `Cơ cấu nguồn nhân lực của doanh nghiệp`, `Giới tính`], 1, `Tiền lương căn cứ vào thời gian làm việc thực tế (hoặc sản lượng thực tế), không căn cứ vào giới tính hay tài chính doanh nghiệp khác.`],
+      [2, `Cơ sở để trả lương sản phẩm cho người lao động là:`, [`Mức lương ngày và ngày làm việc thực tế`, `Đơn giá sản phẩm và số lượng sản phẩm thực tế`, `Mức lương ngày và sản phẩm thực tế`, `Đơn giá sản phẩm và ngày làm việc thực tế`], 1, `Tiền lương sản phẩm = Đơn giá sản phẩm × Số lượng sản phẩm thực tế nghiệm thu.`],
+      [3, `Năng suất lao động là căn cứ để:`, [`Trả lương cho người lao động`, `Trả phụ cấp cho người lao động`, `Tính tiền lương nghỉ lễ`, `Tính tiền lương ngừng việc`], 0, `Theo nguyên tắc phân phối theo lao động, năng suất và hiệu quả lao động là căn cứ trực tiếp để trả lương.`],
+      [4, `Căn cứ trả lương sản phẩm không phải là:`, [`Đơn giá tiền lương trên một đơn vị sản phẩm`, `Thời gian làm việc thực tế`, `Sản lượng thực tế`, `Mức sản lượng được giao`], 1, `Trả lương sản phẩm căn cứ vào đơn giá sản phẩm, sản lượng thực tế (và mức sản lượng để tính đơn giá), không căn cứ vào thời gian làm việc thực tế.`],
+      [5, `Điều kiện áp dụng trả lương sản phẩm:`, [`Phải xác định mức lương tối thiểu chính xác`, `Mức lương công việc theo vị trí phải được xây dựng hợp lý, khoa học`, `Xác định thời gian làm việc chính xác`, `Xác định thời gian ngừng việc chính xác`], 1, `Xây dựng mức lương theo vị trí công việc hợp lý, khoa học là điều kiện tiên quyết để tính đơn giá sản phẩm chính xác.`],
+      [6, `Điều kiện áp dụng trả lương sản phẩm không bao gồm:`, [`Xác định đơn giá sản phẩm chính xác`, `Mức lương theo vị trí công việc phải được xây dựng hợp lý, khoa học`, `Chấm công lao động chính xác`, `Xây dựng mức lao động khoa học, tiên tiến`], 2, `Chấm công thời gian là điều kiện đặc trưng của trả lương theo thời gian, không phải điều kiện cốt lõi của trả lương sản phẩm.`],
+      [7, `Đơn giá tiền lương được xác định dựa trên:`, [`Mức lao động tiên tiến, khoa học`, `Thời gian nghỉ phép`, `Thời gian làm việc thực tế`, `Lương cấp bậc, chức vụ`], 0, `Đơn giá sản phẩm = Lương công việc theo vị trí / Mức sản lượng (hoặc × Mức thời gian), trong đó mức lao động phải tiên tiến, khoa học.`],
+      [8, `Ưu điểm của hình thức trả lương sản phẩm không phải là:`, [`Khuyến khích người lao động đi làm đầy đủ ngày công theo chế độ`, `Kích thích người lao động nâng cao trình độ chuyên môn`, `Kích thích người lao động nâng cao năng suất lao động`, `Nâng cao tinh thần tự giác làm việc của người lao động`], 0, `Khuyến khích đi làm đủ ngày công chế độ là ưu điểm của trả lương theo thời gian; lương sản phẩm kích thích tăng năng suất và trình độ.`],
+      [9, `Nhược điểm của hình thức trả lương sản phẩm là:`, [`Kích thích tăng năng suất lao động`, `Nâng cao tinh thần tự giác làm việc của người lao động`, `Dễ dẫn đến việc người lao động không tiết kiệm nguyên nhiên vật liệu`, `Kích thích người lao động nâng cao trình độ chuyên môn`], 2, `Do chạy theo số lượng sản phẩm, người lao động dễ xem nhẹ chất lượng và ít tiết kiệm nguyên nhiên vật liệu, máy móc.`],
+      [10, `Ngừng việc do lỗi của người lao động thì người lao động đó:`, [`Được trả lương theo thỏa thuận nhưng không được thấp hơn tiền lương tối thiểu Nhà nước quy định`, `Được trả đủ tiền lương theo hợp đồng lao động`, `Không được trả lương`, `Được trả 75% lương theo hợp đồng lao động`], 2, `Theo Điều 99 Bộ luật Lao động, nếu ngừng việc do lỗi của người lao động thì người đó không được trả lương.`],
+      [11, `Ngừng việc do nguyên nhân khách quan từ 14 ngày trở lên thì người lao động được trả:`, [`Lương theo thỏa thuận nhưng phải đảm bảo tiền lương ngừng việc trong 14 ngày đầu tiên không thấp hơn mức lương tối thiểu Nhà nước quy định`, `80% lương theo hợp đồng lao động`, `Theo thỏa thuận nhưng không được thấp hơn mức lương tối thiểu Nhà nước quy định`, `Nguyên lương và phụ cấp nếu có`], 0, `Theo khoản 3 Điều 99 BLLĐ: ngừng việc trên 14 ngày do nguyên nhân khách quan, hai bên thỏa thuận lương nhưng 14 ngày đầu không thấp hơn mức lương tối thiểu.`],
+      [12, `Người lao động được trả ít nhất bằng 200% theo đơn giá tiền lương hoặc tiền lương thực trả theo công việc đang làm khi:`, [`Làm thêm vào ngày thường`, `Làm thêm vào ngày nghỉ hàng tuần`, `Làm thêm vào ngày lễ`, `Làm thêm bù đắp tổn thất do thời gian ngừng việc`], 1, `Theo Điều 98 BLLĐ: ngày thường ít nhất 150%, ngày nghỉ hàng tuần ít nhất 200%, ngày lễ ít nhất 300%.`],
+      [13, `Tiền lương làm thêm thời gian vào ngày lễ căn cứ vào:`, [`Số ngày làm việc thực tế`, `Số ngày thực tế làm thêm vào ngày lễ bao gồm cả phụ cấp nếu có`, `Số ngày làm thêm trong tháng`, `Thỏa thuận giữa người sử dụng lao động và người lao động`], 1, `Tiền lương làm thêm ngày lễ tính trên số ngày/giờ thực tế làm thêm vào ngày lễ và tiền lương thực trả (gồm phụ cấp nếu có).`],
+      [14, `Công việc A có hệ số lương vị trí là 1,77 với mức thời gian 25 phút/sản phẩm. Tiền lương làm căn cứ tính lương vị trí của doanh nghiệp là 3.920.000 đồng/tháng. Doanh nghiệp áp dụng chế độ làm việc 48h/tuần. Đơn giá sản phẩm của công việc A là:`, [`11.378,0385 đồng/sản phẩm`, `15.899,0385 đồng/sản phẩm`, `13.899,0385 đồng/sản phẩm`, `11.652,0385 đồng/sản phẩm`], 2, `Lương tháng = 1,77 × 3.920.000 = 6.938.400 đ. Chế độ 48h/tuần = 26 ngày. Lương ngày = 6.938.400 / 26 = 266.861,54 đ. Mức sản lượng = 480 / 25 = 19,2 sp/ca. Đơn giá = 266.861,54 / 19,2 = 13.899,0385 đ/sp.`],
+      [15, `Công việc A có hệ số lương vị trí là 3,15 với mức thời gian 19 phút/sản phẩm. Tiền lương làm căn cứ tính lương vị trí của doanh nghiệp là 4.420.000 đồng/tháng. Doanh nghiệp áp dụng chế độ làm việc 25 ngày/tháng. Đơn giá sản phẩm của công việc A là:`, [`22.044,75 đồng/sản phẩm`, `22.044,7589 đồng/sản phẩm`, `21.805,33 đồng/sản phẩm`, `21.652,133 đồng/sản phẩm`], 0, `Lương tháng = 3,15 × 4.420.000 = 13.923.000 đ. Lương ngày = 13.923.000 / 25 = 556.920 đ. Lương phút = 556.920 / 480 = 1.160,25 đ/phút. Đơn giá = 1.160,25 × 19 = 22.044,75 đ/sp.`],
+      [16, `Công việc A có hệ số lương vị trí công việc là 3,46 với mức sản lượng 12 sản phẩm/ca. Tiền lương làm căn cứ tính lương vị trí của doanh nghiệp là 3.000.000 đồng/tháng. Doanh nghiệp áp dụng chế độ làm việc 26 ngày/tháng. Đơn giá sản phẩm của công việc A là:`, [`33.269,3207 đồng/sản phẩm`, `33.269,2307 đồng/sản phẩm`, `33.269,6807 đồng/sản phẩm`, `33.288,3207 đồng/sản phẩm`], 1, `Đơn giá = (3,46 × 3.000.000) / (26 × 12) = 10.380.000 / 312 = 33.269,2307 đ/sp.`],
+      [17, `Công việc A có hệ số lương vị trí là 3,19 với mức sản lượng 20 sản phẩm/ca. Tiền lương làm căn cứ tính lương vị trí của doanh nghiệp là 3.000.000 đồng/tháng. Chế độ làm việc 44h/tuần. Đơn giá trả sản phẩm của công việc A là:`, [`19.973,5 đồng/sản phẩm`, `19.975,3 đồng/sản phẩm`, `19.937,5 đồng/sản phẩm`, `18.403,8461 đồng/sp`], 2, `Chế độ 44h/tuần tương ứng 24 ngày/tháng. Đơn giá = (3,19 × 3.000.000) / (24 × 20) = 9.570.000 / 480 = 19.937,5 đ/sp.`],
+      [18, `Công việc A có hệ số lương vị trí là 1,85 với mức sản lượng 15 sản phẩm/ca. Tiền lương làm căn cứ tính lương vị trí của doanh nghiệp là 4.420.000 đồng/tháng. Doanh nghiệp áp dụng chế độ làm việc 25 ngày/tháng. Đơn giá sản phẩm của công việc A là:`, [`20.805,8333 đồng/sản phẩm`, `20.774,4625 đồng/sản phẩm`, `21.805,3333 đồng/sản phẩm`, `21.652,3801 đồng/sản phẩm`], 2, `Đơn giá = (1,85 × 4.420.000) / (25 × 15) = 8.177.000 / 375 = 21.805,3333 đ/sp.`],
+      [19, `Anh Hùng là công nhân hưởng lương sản phẩm có hệ số lương vị trí công việc là 3,46 với mức sản lượng 12 sản phẩm/ca. Sản lượng thực tế nghiệm thu là 280 sản phẩm. Tiền lương làm căn cứ tính lương vị trí của doanh nghiệp là 3.000.000 đồng/tháng. Doanh nghiệp áp dụng chế độ làm việc 26 ngày/tháng. Tiền lương sản phẩm của anh Hùng là:`, [`9.315.409 đồng`, `9.315.348 đồng`, `524.766 đồng`, `9.315.384 đồng`], 3, `Đơn giá = (3,46 × 3.000.000) / (26 × 12) = 33.269,23077 đ/sp. Lương SP = 33.269,23077 × 280 = 9.315.384,6 đ ≈ 9.315.384 đồng.`],
+      [20, `Anh Tuấn là công nhân hưởng lương sản phẩm có hệ số lương vị trí công việc là 2,18 với mức thời gian 24 phút/sản phẩm. Sản lượng thực tế nghiệm thu là 550 sản phẩm. Tiền lương làm căn cứ tính lương vị trí của doanh nghiệp là 3.000.000 đồng/tháng. Doanh nghiệp áp dụng chế độ làm việc 26 ngày/tháng. Tiền lương sản phẩm anh Tuấn là:`, [`6.917.307 đồng`, `6.917.370 đồng`, `6.917.730 đồng`, `6.971.370 đồng`], 0, `Lương phút = (2,18 × 3.000.000) / (26 × 480) = 524,03846 đ/phút. Đơn giá = 524,03846 × 24 = 12.576,923 đ/sp. Lương = 12.576,923 × 550 = 6.917.307 đồng.`],
+      [21, `Chị Nga làm công việc hưởng lương sản phẩm có đơn giá là 11.969,2307 đồng/sản phẩm với mức sản lượng 25 sản phẩm/ca. Trong tháng, chị Nga có 20 ngày công làm lương sản phẩm và vượt mức giao 12%. Doanh nghiệp áp dụng chế độ làm việc 26 ngày/tháng. Tiền lương sản phẩm chị Nga làm là:`, [`6.802.769 đồng`, `6.202.769 đồng`, `6.702.769 đồng`, `6.102.769 đồng`], 2, `Sản lượng thực tế = 20 × 25 × 1,12 = 560 sp. Lương SP = 560 × 11.969,2307 = 6.702.769 đồng.`],
+      [22, `Công nhân Liên làm công việc hưởng lương sản phẩm có đơn giá là 9.435,0961 đồng/sản phẩm với mức thời gian 15 phút/sản phẩm. Trong tháng, công nhân Liên có 25 ngày công làm lương sản phẩm và vượt mức giao 10%. Doanh nghiệp áp dụng chế độ làm việc 26 ngày/tháng. Tiền lương sản phẩm của công nhân Liên là:`, [`8.528.846 đồng`, `8.522.986 đồng`, `8.302.885 đồng`, `8.952.885 đồng`], 2, `Mức SL/ca = 480 / 15 = 32 sp/ca. Sản lượng thực tế = 25 × 32 × 1,10 = 880 sp. Lương SP = 880 × 9.435,0961 = 8.302.885 đồng.`],
+      [23, `Anh Linh được giao làm công việc hưởng lương thời gian có hệ số lương theo vị trí là 2,15. Trong tháng, anh Linh làm việc thực tế được 20 ngày. Tiền lương làm căn cứ tính lương vị trí của doanh nghiệp là 3.200.000 đồng/tháng. Doanh nghiệp áp dụng chế độ làm việc 44h/tuần. Tiền lương thời gian của anh Linh là:`, [`5.880.333 đồng`, `5.733.333 đồng`, `6.890.333 đồng`, `6.870.333 đồng`], 1, `Chế độ 44h/tuần = 24 ngày/tháng. Lương thời gian = (2,15 × 3.200.000 / 24) × 20 = 5.733.333 đồng.`],
+      [24, `Công nhân A được giao làm công việc hưởng lương thời gian có mức lương theo vị trí là 7.200.000 đồng/tháng. Doanh nghiệp áp dụng chế độ làm việc 48h/tuần. Trong tháng, công nhân A có 24 ngày công làm việc thực tế. Tiền lương thời gian của công nhân A là:`, [`6.646.154 đồng`, `6.576.000 đồng`, `6.553.864 đồng`, `6.553.684 đồng`], 0, `Chế độ 48h/tuần = 26 ngày/tháng. Lương thời gian = (7.200.000 / 26) × 24 = 6.646.154 đồng.`],
+      [25, `Công nhân A làm công việc hưởng lương thời gian, có hệ số lương vị trí là 2,07. Tiền lương làm căn cứ tính lương vị trí của doanh nghiệp là 3.000.000 đồng/tháng. Chế độ làm việc 44h/tuần. Trong tháng, công nhân A có 2 ngày làm thêm vào ngày thường. Tiền lương 2 ngày làm thêm của công nhân A là:`, [`776.250 đồng`, `715.538 đồng`, `993.600 đồng`, `955.384 đồng`], 0, `Lương ngày = (2,07 × 3.000.000) / 24 = 258.750 đ. Làm thêm ngày thường hưởng 150%: 258.750 × 2 × 1,5 = 776.250 đồng.`],
+      [26, `Công nhân Xuân làm công việc hưởng lương thời gian, có hệ số lương vị trí là 2,3. Tiền lương làm căn cứ tính lương vị trí của doanh nghiệp là 3.000.000 đồng/tháng. Chế độ làm việc 26 ngày/tháng. Trong tháng, anh Xuân có 6 giờ làm thêm vào ngày chủ nhật. Tiền lương cho 6 giờ làm thêm của công nhân Xuân là:`, [`398.067 đồng`, `398.076 đồng`, `389.067 đồng`, `389.076 đồng`], 1, `Lương giờ = (2,3 × 3.000.000) / (26 × 8) = 33.173,077 đ/giờ. Chủ nhật hưởng 200%: 33.173,077 × 6 × 2 = 398.076 đồng.`],
+      [27, `Công nhân A làm công việc hưởng lương thời gian, có mức lương vị trí là 8.010.000 đồng/tháng. Chế độ làm việc của doanh nghiệp là 48h/tuần. Trong tháng, công nhân A có 1 ngày làm việc vào ca đêm (biết tỷ lệ làm đêm được hưởng là 30%). Tiền lương làm đêm của công nhân A là:`, [`310.600 đồng`, `400.500 đồng`, `306.100 đồng`, `316.000 đồng`], 1, `Lương ngày = 8.010.000 / 26 = 308.077 đ; nếu tính ca đêm thêm 30% thì 308.077 × 1,3 = 400.500 đồng.`],
+      [28, `Công nhân A làm công việc hưởng lương thời gian, có mức lương vị trí công việc là 7.500.000 đồng/tháng. Chế độ làm việc của doanh nghiệp là 44h/tuần. Trong tháng, công nhân A có 7 giờ làm việc vào ban đêm, hưởng tỷ lệ làm đêm 30%. Tiền lương cho 7 giờ làm đêm của công nhân A là:`, [`252.403 đồng`, `328.125 đồng`, `355.468 đồng`, `262.500 đồng`], 2, `Chế độ 44h/tuần = 24 ngày (192 giờ). Lương giờ = 7.500.000 / 192 = 39.062,5 đ/giờ. Lương làm đêm (130%) = 39.062,5 × 7 × 1,3 = 355.468 đồng.`],
+      [29, `Anh Hồng là công nhân được giao làm công việc hưởng lương thời gian, có mức lương vị trí là 6.386.000 đồng/tháng. Chế độ làm việc 26 ngày/tháng. Làm đêm được hưởng 130% tiền lương thời gian ban ngày. Trong tháng, anh Hồng có 6 giờ làm việc vào ban đêm. Tiền lương cho 6 giờ làm đêm của anh Hồng là:`, [`249.054 đồng`, `249.504 đồng`, `239.457 đồng`, `239.475 đồng`], 3, `Lương giờ = 6.386.000 / (26 × 8) = 30.701,923 đ. Làm đêm 6 giờ (130%) = 30.701,923 × 6 × 1,3 = 239.475 đồng.`],
+      [30, `Công nhân A làm công việc hưởng lương thời gian, có hệ số lương vị trí công việc là 2,85. Tiền lương làm căn cứ tính lương vị trí của doanh nghiệp là 2.900.000 đồng/tháng. Chế độ làm việc 26 ngày/tháng. Trong tháng, công nhân A có 1 ngày ngừng việc do mất điện (biết ngừng việc được hưởng 75% lương). Tiền lương cho 1 ngày ngừng việc của công nhân A là:`, [`283.413 đồng`, `283.431 đồng`, `238.413 đồng`, `228.431 đồng`], 2, `Lương ngày = (2,85 × 2.900.000) / 26 = 317.884,6 đ. Hưởng 75% = 317.884,6 × 0,75 = 238.413 đồng.`],
+      [31, `Công nhân Phương làm công việc hưởng lương thời gian, có hệ số lương vị trí công việc là 3,12. Tiền lương làm căn cứ tính lương vị trí của doanh nghiệp là 3.150.000 đồng/tháng. Chế độ làm việc 48h/tuần. Trong tháng công nhân Phương được nghỉ lễ 2 ngày. Tiền lương nghỉ lễ của công nhân Phương là:`, [`756.000 đồng`, `856.000 đồng`, `956.000 đồng`, `656.000 đồng`], 0, `Lương tháng = 3,12 × 3.150.000 = 9.828.000 đ. Chế độ 48h/tuần = 26 ngày. Nghỉ lễ 2 ngày = (9.828.000 / 26) × 2 = 756.000 đồng.`],
+      [32, `Công nhân Long làm công việc hưởng lương thời gian, có hệ số lương vị trí công việc là 2,66. Tiền lương làm căn cứ tính lương vị trí của doanh nghiệp là 3.100.000 đồng/tháng. Chế độ làm việc 48h/tuần. Trong tháng, công nhân Long có 2 ngày đi học tập kinh nghiệm sản xuất. Tiền lương cho 1 ngày đi học của công nhân Long là:`, [`337.154 đồng`, `327.154 đồng`, `317.154 đồng`, `347.154 đồng`], 2, `Lương 1 ngày = (2,66 × 3.100.000) / 26 = 8.246.000 / 26 = 317.154 đồng.`],
+      [33, `Công nhân A làm công việc hưởng lương thời gian, có hệ số lương vị trí công việc là 3,06. Tiền lương làm căn cứ tính lương vị trí của doanh nghiệp là 2.500.000 đồng/tháng. Chế độ làm việc 46h/tuần. Trong tháng, công nhân A có 1 ngày đi họp. Tiền lương cho ngày đi họp của công nhân A là:`, [`294.230 đồng`, `294.320 đồng`, `360.000 đồng`, `306.000 đồng`], 3, `Chế độ 46h/tuần tương ứng 25 ngày/tháng. Lương 1 ngày = (3,06 × 2.500.000) / 25 = 306.000 đồng.`],
+      [34, `Công nhân Lâm làm công việc hưởng lương thời gian, có hệ số lương vị trí công việc là 2,35. Tiền lương làm căn cứ tính lương vị trí của doanh nghiệp là 3.000.000 đồng/tháng. Chế độ làm việc 48h/tuần. Trong tháng, công nhân Lâm có 2 ngày nghỉ đi luyện tập quân sự. Tiền lương nghỉ luyện tập quân sự của công nhân Lâm là:`, [`0 đồng`, `542.370 đồng`, `542.307 đồng`, `542.730 đồng`], 2, `Nghỉ thực hiện nghĩa vụ dân quân tự vệ/luyện tập quân sự được hưởng nguyên lương: (2,35 × 3.000.000 / 26) × 2 = 542.307 đồng.`],
+      [35, `Công nhân A làm công việc hưởng lương thời gian, có hệ số lương vị trí là 2,65. Tiền lương làm căn cứ tính lương vị trí của doanh nghiệp là 3.200.000 đồng/tháng. Chế độ làm việc của doanh nghiệp là 48h/tuần. Trong tháng, công nhân A có 4 giờ làm việc vào ban đêm, hưởng tỷ lệ làm đêm 30%. Tiền lương thời gian cho 4 giờ làm đêm của công nhân A là:`, [`212.000 đồng`, `221.000 đồng`, `213.630 đồng`, `213.603 đồng`], 0, `Lương giờ = (2,65 × 3.200.000) / (26 × 8) = 40.769,23 đ. Làm đêm 4 giờ (130%) = 40.769,23 × 4 × 1,3 = 212.000 đồng.`],
+      [36, `Tổng hợp bảng chấm công trong tháng, Anh Hải có 23 ngày làm công việc hưởng lương thời gian với có hệ số lương vị trí là 3,06. Tiền lương làm căn cứ tính lương vị trí là 3.800.000 đồng/tháng. Chế độ làm việc 25 ngày/tháng. Tiền lương thời gian của anh Hải là:`, [`10.697.760 đồng`, `11.697.760 đồng`, `12.102.173 đồng`, `12.012.712 đồng`], 0, `Lương thời gian = (3,06 × 3.800.000 / 25) × 23 = 465.120 × 23 = 10.697.760 đồng.`],
+      [37, `Chị Bích làm công việc hưởng lương thời gian với mức tiền lương vị trí là 7.500.000 đồng/tháng. Doanh nghiệp áp dụng chế độ làm việc 26 ngày/tháng. Trong tháng, chị Bích có 1 ngày làm thêm vào ngày thường. Tiền lương làm thêm của chị Bích là:`, [`538.839 đồng`, `485.473 đồng`, `442.425 đồng`, `432.692 đồng`], 3, `Lương ngày = 7.500.000 / 26 = 288.461,5 đ. Làm thêm ngày thường (150%) = 288.461,5 × 1,5 = 432.692 đồng.`],
+      [38, `Công nhân Bình được giao làm công việc hưởng lương thời gian, với hệ số lương theo vị trí công việc là 2,76. Mức lương làm cơ sở tính tiền lương thời gian, tiền lương ngày nghỉ phép là 3.250.000 đồng/tháng. Doanh nghiệp áp dụng chế độ làm việc 24 ngày công/tháng. Trong tháng, công nhân Bình có 2 ngày nghỉ phép. Tiền lương ngày nghỉ phép của công nhân Bình là:`, [`746.923 đồng`, `738.339 đồng`, `776.442 đồng`, `747.500 đồng`], 3, `Lương ngày phép = (2,76 × 3.250.000 / 24) × 2 = 373.750 × 2 = 747.500 đồng.`],
+      [39, `Lương cơ bản theo giờ là:`, [`Số tiền được xác định trả cho giờ làm việc của người lao động`, `Số tiền được xác định trả cho ngày làm việc của người lao động`, `Số tiền được xác định trả cho tuần làm việc của người lao động`, `Số tiền được xác định trả cho tháng làm việc của người lao động`], 0, `Lương cơ bản theo giờ là mức tiền lương trả cho một giờ làm việc tiêu chuẩn của người lao động.`],
+      [40, `Cơ sở xác định lương cơ bản không phải là:`, [`Mức tiền lương trên thị trường lao động`, `Khả năng tài chính của đơn vị`, `Đánh giá giá trị công việc`, `Thời gian ngừng việc`], 3, `Lương cơ bản dựa trên giá trị công việc, thị trường lao động, khả năng tài chính, năng lực; không dựa vào thời gian ngừng việc.`],
+      [41, `Năng lực của người lao động là cơ sở xác định:`, [`Tiền lương tối thiểu`, `Phụ cấp`, `Lương cơ bản`, `Tiền thưởng`], 2, `Lương cơ bản (đặc biệt là lương theo năng lực / 3P) được xác định trên cơ sở năng lực của người lao động.`],
+      [42, `Số bậc của thang lương được xác định theo:`, [`Trình độ lành nghề của công nhân`, `Quan điểm của chủ sử dụng lao động`, `Mức lương hiện hưởng`, `Quy định của Nhà nước`], 0, `Số bậc trong thang lương phản ánh mức độ phức tạp công việc và trình độ lành nghề của công nhân.`],
+      [43, `Vai trò của phụ cấp lương không phải là:`, [`Bù đắp hao phí cho người lao động`, `Thu hút lao động đến làm việc vùng kinh tế mới`, `Khuyến khích phát triển các ngành nghề hoặc các lĩnh vực ưu tiên`, `Cơ sở để xác định tiền lương thực tế cho người lao động`], 3, `Phụ cấp lương dùng để bù đắp yếu tố chưa tính hết trong lương cơ bản, thu hút và khuyến khích lao động; không phải cơ sở xác định lương thực tế.`],
+      [44, `…… là lưới an toàn cho những người làm công ăn lương trong toàn xã hội:`, [`Tiền lương`, `Tiền công`, `Tiền lương tối thiểu`, `Tiền lương thực tế`], 2, `Tiền lương tối thiểu đóng vai trò là sàn/lưới an toàn bảo vệ người làm công ăn lương tránh bị trả lương quá thấp.`],
+      [45, `Doanh nghiệp hoạt động trên địa bàn nào thì áp dụng mức lương tối thiểu tại địa bàn đó là một nguyên tắc áp dụng:`, [`Mức lương tối thiểu vùng`, `Mức lương vị trí`, `Mức lương tối thiểu doanh nghiệp`, `Mức lương cơ sở`], 0, `Đây là nguyên tắc áp dụng mức lương tối thiểu vùng theo địa bàn hoạt động của doanh nghiệp.`],
+      [46, `Đảm bảo mức sống cho người lao động không phải là nguyên tắc áp dụng:`, [`Mức lương tối thiểu chung`, `Mức lương tối thiểu ngành`, `Mức lương cơ sở`, `Tiền thưởng`], 3, `Tiền thưởng mang tính chất khuyến khích theo thành tích và lợi nhuận, không mang tính bắt buộc đảm bảo mức sống tối thiểu.`],
+      [47, `Tiền lương tối thiểu theo giờ là mức tiền lương tối thiểu quy định cho 1 giờ làm việc của:`, [`Lao động giản đơn, làm việc trong điều kiện bình thường, chưa qua đào tạo`, `Lao động giản đơn`, `Lao động làm việc điều kiện bình thường`, `Lao động giản đơn, chưa qua đào tạo`], 0, `Khái niệm chuẩn của tiền lương tối thiểu giờ áp dụng cho lao động làm công việc giản đơn nhất, điều kiện bình thường, chưa qua đào tạo.`],
+      [48, `Nhu cầu tối thiểu được hiểu là …… của mỗi con người về các mặt ăn, ở, mặc, nhu cầu bảo vệ sức khỏe và duy trì giống nòi...`, [`Nhu cầu`, `Nhu cầu cơ bản`, `Nhu cầu thiết yếu và cơ bản nhất`, `Nhu cầu thiết yếu`], 2, `Nhu cầu tối thiểu là những nhu cầu thiết yếu và cơ bản nhất để duy trì cuộc sống và tái sản xuất sức lao động.`],
+      [49, `Yếu tố bên trong doanh nghiệp ảnh hưởng đến tiền lương của người lao động:`, [`Chính sách, pháp luật của nhà nước`, `Chính sách nhân sự của doanh nghiệp`, `Quy luật cung cầu lao động`, `Quy luật giá cả - giá trị`], 1, `Chính sách nhân sự, văn hóa, khả năng tài chính là yếu tố bên trong doanh nghiệp; pháp luật và cung cầu là yếu tố bên ngoài.`],
+      [50, `Yếu tố của công việc ảnh hưởng đến tiền lương của người lao động:`, [`Kết quả hoạt động của tổ chức`, `Mức độ hoàn thành công việc`, `Giá trị của công việc`, `Mức độ trung thành với tổ chức`], 2, `Giá trị của công việc (độ phức tạp, trách nhiệm, điều kiện làm việc) là yếu tố thuộc bản thân công việc ảnh hưởng trực tiếp đến lương.`],
+      [51, `Yếu tố bên ngoài doanh nghiệp không ảnh hưởng đến tiền lương của người lao động:`, [`Các quy định của pháp luật`, `Quy luật cung cầu`, `Quy mô của doanh nghiệp khác`, `Quy mô lực lượng lao động`], 2, `Quy mô của doanh nghiệp khác không trực tiếp quyết định chính sách lương của doanh nghiệp, trong khi pháp luật và cung cầu lao động tác động trực tiếp.`],
+      [52, `Chức năng thước đo giá trị sức lao động của tiền lương không thể hiện:`, [`Người lao động nào đảm nhận công việc quan trọng hơn, phức tạp hơn và cống hiến nhiều hơn thì thường được trả lương cao hơn`, `Người lao động nào thực hiện nhiều công việc khác nhau cùng một lúc thì thường được trả lương cao hơn`, `Người lao động nào hao phí sức lao động nhiều hơn thì thường được trả lương cao hơn`, `Người lao động có thể duy trì được cuộc sống hàng ngày trong độ tuổi lao động`], 3, `Duy trì cuộc sống hàng ngày thuộc chức năng tái sản xuất sức lao động, không phải chức năng thước đo giá trị sức lao động.`],
+      [53, `Tiền lương danh nghĩa và tiền lương thực tế có mối quan hệ với nhau thông qua:`, [`Giá cả hàng hóa và dịch vụ`, `Tiền lương tối thiểu vùng`, `Tiền lương cơ sở`, `Thu nhập`], 0, `Tiền lương thực tế = Tiền lương danh nghĩa / Chỉ số giá cả hàng hóa và dịch vụ (CPI).`],
+      [54, `Tiền lương thực tế tăng khi:`, [`ILTT < 1`, `ILTT > 1`, `ILTT = 1`, `ILTT = 0`], 1, `Chỉ số tiền lương thực tế ILTT > 1 nghĩa là tiền lương thực tế kỳ nghiên cứu lớn hơn kỳ gốc (tăng lên).`],
+      [55, `Yêu cầu của nguyên tắc trả lương theo số lượng và chất lượng không bao gồm:`, [`Trả lương ngang nhau cho lao động ngang nhau`, `Trả lương theo công việc người lao động đang làm, không trả lương bình quân`, `Trả lương phân biệt theo giới tính`, `Trả lương theo năng suất và hiệu quả làm việc`], 2, `Pháp luật và nguyên tắc tiền lương nghiêm cấm phân biệt đối xử theo giới tính.`],
+      [56, `Tăng cường hợp tác quốc tế về lĩnh vực lao động là giải pháp nhằm:`, [`Quy định mức thuế phù hợp`, `Bình ổn giá`, `Tăng tiền lương danh nghĩa`, `Quy định mức phí cho các loại bảo hiểm phù hợp`], 2, `Hợp tác quốc tế giúp thu hút đầu tư, nâng cao tay nghề, mở rộng việc làm và tăng tiền lương danh nghĩa.`],
+      [57, `Đặc điểm của tiền lương trên thị trường lao động cạnh tranh hoàn hảo:`, [`Tiền lương được xác định tại mức cân bằng trên thị trường`, `Tiền lương thường thấp hơn mức lương cân bằng trên thị trường`, `Tiền lương thường cao hơn mức lương cân bằng trên thị trường`, `Tiền lương do Chính phủ quyết định`], 0, `Trên thị trường cạnh tranh hoàn hảo, tiền lương hình thành tại giao điểm cung – cầu lao động (mức cân bằng).`],
+      [58, `Các bên tham gia thị trường lao động độc quyền mua sức lao động là:`, [`Người lao động, Công đoàn và người sử dụng lao động`, `Công đoàn và người sử dụng lao động`, `Người lao động, người sử dụng lao động và Chính phủ`, `Người lao động và người sử dụng lao động`], 3, `Thị trường độc quyền mua chỉ có một/nhóm người sử dụng lao động liên kết và vô số người lao động độc lập (không có công đoàn).`],
+      [59, `Trên thị trường lao động song phương, tiền lương do …… quyết định:`, [`Cơ chế hai bên`, `Chính phủ`, `Công đoàn`, `Cơ chế ba bên`], 0, `Trên thị trường lao động song phương (Công đoàn và NSDLĐ đối trọng nhau), tiền lương được xác định thông qua thương lượng theo cơ chế hai bên.`],
+      [60, `Tiền lương cơ sở không phải là:`, [`Căn cứ xác định mức lương tối thiểu doanh nghiệp`, `Căn cứ để xác định mức lương đóng bảo hiểm xã hội trong khu vực công`, `Căn cứ để Nhà nước xác định mức trợ cấp cho người có công`, `Căn cứ bắt buộc để tính lương cơ bản cho cán bộ, công chức, viên chức`], 0, `Tiền lương cơ sở áp dụng cho khu vực công; doanh nghiệp áp dụng mức lương tối thiểu vùng, không dùng lương cơ sở để xác định lương tối thiểu doanh nghiệp.`],
+      [61, `Công nhân Liên làm công việc lương thời gian, có hệ số lương vị trí công việc là 2,95. Tiền lương làm căn cứ tính lương vị trí của doanh nghiệp là 3.000.000 đồng/tháng. Chế độ làm việc 48h/tuần. Trong tháng công nhân viên có 3 ngày nghỉ phép năm. Tiền lương nghỉ phép của công nhân Liên là:`, [`1.021.513 đồng`, `1.021.315 đồng`, `1.021.153 đồng`, `1.021.521 đồng`], 2, `Lương 3 ngày phép = (2,95 × 3.000.000 / 26) × 3 = 340.384,6 × 3 = 1.021.153 đồng.`],
+      [62, `Chức năng tái sản xuất sức lao động của tiền lương bao gồm:`, [`Tái sản xuất sức lao động cá nhân và nuôi con`, `Nuôi con và bảo hiểm tuổi già`, `Tái sản xuất sức lao động cá nhân, nuôi con và bảo hiểm tuổi già`, `Tái sản xuất sức lao động cá nhân và bảo hiểm tuổi già`], 2, `Chức năng tái sản xuất sức lao động gồm đủ 3 phần: tái sản xuất cá nhân người lao động, nuôi con (thế hệ kế tiếp) và bảo hiểm tuổi già.`],
+      [63, `Công nhân A làm công việc hưởng lương thời gian, có mức lương vị trí là 8.010.000 đồng/tháng. Chế độ làm việc của doanh nghiệp là 46h/tuần. Trong tháng công nhân A có 1 ngày làm việc ca đêm (biết tỉ lệ làm đêm được hưởng là 30%). Tiền lương làm đêm của công nhân A là:`, [`416.520 đồng`, `310.600 đồng`, `306.100 đồng`, `301.600 đồng`], 0, `Chế độ 46h/tuần = 25 ngày/tháng. Lương 1 ca đêm = (8.010.000 / 25) × 1,3 = 320.400 × 1,3 = 416.520 đồng.`],
+      [64, `Tăng nguồn trả lương là giải pháp nhằm:`, [`Bình ổn giá`, `Quy định mức thuế đóng thu nhập`, `Tăng tiền lương danh nghĩa`, `Quy định mức phí cho các loại bảo hiểm phù hợp`], 2, `Tăng nguồn trả lương (từ tăng năng suất, doanh thu, hiệu quả) trực tiếp làm tăng tiền lương danh nghĩa.`],
+      [65, `Công nhân A làm công việc hưởng lương thời gian, có mức lương vị trí công việc là 6.210.000 đồng/tháng. Chế độ làm việc là 44h/tuần. Trong tháng công nhân A có 2 ngày làm thêm vào ngày thường. Tiền lương 2 ngày làm thêm của công nhân A là:`, [`776.250 đồng`, `993.600 đồng`, `955.384 đồng`, `715.538 đồng`], 0, `Chế độ 44h/tuần = 24 ngày. Lương ngày = 6.210.000 / 24 = 258.750 đ. 2 ngày làm thêm ngày thường (150%) = 258.750 × 2 × 1,5 = 776.250 đồng.`],
+      [66, `Yêu cầu của tiền lương không bao gồm:`, [`Tiền lương phải đóng vai trò chủ yếu trong việc thực hiện quy luật phân phối theo lao động`, `Đảm bảo tốc độ tăng tiền lương bình quân lớn hơn tốc độ tăng năng suất lao động`, `Tiền lương phải được xác định dựa trên vị trí công việc, điều kiện lao động, tiêu chuẩn lao động và quy định của pháp luật`, `Sự chênh lệch giữa các mức lương cao nhất trung bình và thấp nhất tạo thành khung lương`], 1, `Nguyên tắc kinh tế đòi hỏi tốc độ tăng năng suất lao động phải lớn hơn tốc độ tăng tiền lương bình quân (không phải ngược lại).`],
+      [67, `Yếu tố của công việc ảnh hưởng đến tiền lương của người lao động:`, [`Kết quả hoạt động của tổ chức`, `Mức độ trung thành với tổ chức`, `Mức độ hoàn thành công việc`, `Giá trị của công việc`], 3, `Giá trị của công việc là yếu tố nội tại của bản thân công việc quyết định mức lương vị trí.`],
+      [68, `Yêu cầu của …… phải là yếu tố tác động đến mức tiền công trên thị trường sức lao động:`, [`Phụ cấp lương`, `Tiền thưởng`, `Tiền lương tối thiểu vùng`, `Tiền lương cơ bản`], 2, `Tiền lương tối thiểu (vùng) là công cụ điều tiết vĩ mô tác động đến mặt bằng tiền công trên thị trường lao động.`],
+      [69, `Công nhân A làm công việc hưởng lương thời gian, có hệ số lương vị trí công việc là 2,85. Tiền lương làm căn cứ tính lương vị trí của doanh nghiệp 2.900.000 đồng/tháng, chế độ làm việc là 26 ngày/tháng. Trong tháng công nhân A có một ngày nghỉ việc do mất điện, hưởng 75% lương. Tiền lương cho một ngày dừng việc của công nhân A là:`, [`228.431 đồng`, `282.413 đồng`, `238.413 đồng`, `238.431 đồng`], 2, `Lương 1 ngày ngừng việc = (2,85 × 2.900.000 / 26) × 0,75 = 238.413 đồng.`],
+      [70, `Công nhân A được giao làm công việc hưởng lương thời gian có mức lương theo vị trí là 7.200.000 đồng/tháng. Doanh nghiệp áp dụng chế độ làm việc 48h/tuần. Trong tháng, công nhân A có 24 ngày công làm việc thực tế. Tiền lương thời gian của công nhân A là:`, [`6.553.684 đồng`, `6.646.154 đồng`, `6.576.000 đồng`, `6.553.864 đồng`], 1, `Chế độ 48h/tuần = 26 ngày. Lương thời gian = (7.200.000 / 26) × 24 = 6.646.154 đồng.`],
+      [71, `Cơ chế xác định tiền lương trên thị trường lao động song phương:`, [`Tiền lương được xác định theo cơ chế hai bên`, `Tiền lương do thị trường quyết định`, `Tiền lương được xác định theo cơ chế ba bên`, `Tiền lương do Công đoàn điều chỉnh`], 0, `Theo giáo trình Kinh tế tiền lương, khi hai bên (Công đoàn và NSDLĐ) tự thương lượng thì xác định theo cơ chế hai bên (hoặc ba bên nếu có Nhà nước). Ở dạng câu hỏi cơ bản trong ngân hàng đề: cơ chế hai bên.`],
+      [72, `Chức năng thước đo giá trị sức lao động của tiền lương không thể hiện:`, [`Người lao động nào thực hiện nhiều công việc khác nhau cùng một lúc thì thường được trả lương cao hơn`, `Người lao động có thể duy trì được cuộc sống hàng ngày trong độ tuổi lao động`, `Người lao động nào hao phí sức lao động nhiều hơn thì thường được trả lương cao hơn`, `Người lao động nào đảm nhận công việc quan trọng hơn, phức tạp hơn và cống hiến nhiều hơn thì thường được trả lương cao hơn`], 1, `Duy trì cuộc sống hàng ngày thuộc chức năng tái sản xuất sức lao động.`],
+      [73, `Tiền lương thực tế không tăng khi:`, [`Tiền lương danh nghĩa không đổi, giá cả hàng hóa tăng`, `Tiền lương danh nghĩa tăng, giá cả hàng hóa giảm xuống`, `Tiền lương danh nghĩa tăng nhanh hơn sự tăng lên của giá cả`, `Tiền lương danh nghĩa tăng, giá cả hàng hóa không đổi`], 0, `Khi tiền lương danh nghĩa không đổi mà giá cả tăng (lạm phát), sức mua giảm nên tiền lương thực tế giảm.`],
+      [74, `Anh Huy được giao làm công việc hưởng lương sản phẩm có hệ số lương theo vị trí công việc là 2,09 với mức sản lượng 20 sản phẩm/ca. Sản lượng thực tế nghiệm thu là 500 sản phẩm. Tiền lương làm căn cứ tính lương vị trí của doanh nghiệp là 3.000.000 đồng/tháng. Doanh nghiệp áp dụng chế độ làm việc 26 ngày/tháng. Tiền lương sản phẩm của anh Huy là:`, [`6.028.864 đồng`, `6.028.846 đồng`, `6.280.846 đồng`, `6.028.486 đồng`], 1, `Đơn giá = (2,09 × 3.000.000) / (26 × 20) = 12.057,6923 đ/sp. Lương SP = 12.057,6923 × 500 = 6.028.846 đồng.`],
+      [75, `…… là số lượng tư liệu hàng hóa và dịch vụ mà người lao động có thể mua được bằng …… sau khi đã trừ đi các khoản thuế, phí và các khoản phải nộp khác.`, [`Tiền lương thực tế / tiền lương danh nghĩa`, `Tiền lương danh nghĩa / tiền lương thực tế`, `Tiền lương danh nghĩa / thu nhập`, `Thu nhập / tiền lương danh nghĩa`], 0, `Định nghĩa chuẩn: Tiền lương thực tế là lượng hàng hóa, dịch vụ mua được bằng tiền lương danh nghĩa sau khi trừ thuế, phí.`],
+      [76, `Công nhân Hiên làm công việc hưởng lương thời gian, có hệ số lương vị trí công việc là 2,85. Tiền lương làm căn cứ tính lương vị trí của doanh nghiệp là 3.100.000 đồng/tháng. Chế độ làm việc 44h/tuần. Trong tháng, công nhân Hiên có 2 ngày nghỉ luyện tập quân sự. Tiền lương nghỉ luyện tập quân sự của công nhân Hiên là:`, [`679.615 đồng`, `763.250 đồng`, `736.250 đồng`, `712.500 đồng`], 2, `Chế độ 44h/tuần = 24 ngày. Lương 2 ngày = (2,85 × 3.100.000 / 24) × 2 = 368.125 × 2 = 736.250 đồng.`],
+      [77, `Vai trò của tiền lương tối thiểu đối với sự phát triển kinh tế quốc gia là:`, [`Gia tăng sự cạnh tranh nhân lực trên thị trường lao động`, `Bảo đảm sức mua cho các mức tiền lương khác trước sự gia tăng của giá cả và các yếu tố kinh tế khác`, `Đảm bảo ổn định quy mô nguồn nhân lực`, `Kiểm soát giá cả trên thị trường`], 1, `Tiền lương tối thiểu đóng vai trò là ngưỡng bảo đảm sức mua và làm căn cứ điều chỉnh các mức lương khác khi giá cả tăng.`],
+      [78, `Khuyến khích đầu tư trong và ngoài nước để phát triển sản xuất, từ đó tăng nhu cầu lao động sẽ:`, [`Tăng tỷ lệ thất nghiệp`, `Giảm tỷ lệ thất nghiệp`, `Giảm thu nhập của người lao động`, `Không ảnh hưởng đến thu nhập của người lao động`], 1, `Tăng đầu tư mở rộng sản xuất làm tăng cầu lao động, tạo thêm việc làm và giảm tỷ lệ thất nghiệp.`],
+      [79, `Công nhân Phương làm công việc hưởng lương thời gian, có hệ số lương vị trí công việc là 3,12. Tiền lương làm căn cứ tính lương vị trí của doanh nghiệp là 3.150.000 đồng/tháng. Chế độ làm việc 48h/tuần. Trong tháng công nhân Phương được nghỉ lễ 2 ngày. Tiền lương nghỉ lễ của công nhân Phương là:`, [`856.000 đồng`, `756.000 đồng`, `956.000 đồng`, `656.000 đồng`], 1, `Lương nghỉ lễ 2 ngày = (3,12 × 3.150.000 / 26) × 2 = 378.000 × 2 = 756.000 đồng.`],
+      [80, `Bội số tiền lương là tỷ số giữa …… với …… của thang, bảng lương.`, [`Mức lương cao nhất / mức lương trung bình`, `Mức lương trung bình / mức lương thấp nhất`, `Mức lương cao nhất / mức lương thấp nhất`, `Mức lương cao nhất, mức lương trung bình / mức lương thấp nhất`], 2, `Bội số tiền lương = Mức lương cao nhất (bậc cao nhất) / Mức lương thấp nhất (bậc thấp nhất) trong thang, bảng lương.`],
+      [81, `…… phản ánh mức sống của người lao động.`, [`Tiền lương danh nghĩa`, `Tiền lương thời gian`, `Tiền lương thực tế`, `Tiền lương sản phẩm`], 2, `Tiền lương thực tế đo bằng lượng hàng hóa, dịch vụ tiêu dùng nên phản ánh trực tiếp mức sống của người lao động.`],
+      [82, `Trong cơ cấu của tiền lương tối thiểu không có:`, [`Giá trị lợi nhuận cho doanh nghiệp`, `Tái sản xuất sức lao động mở rộng`, `Phần dành bảo hiểm tuổi già`, `Tái sản xuất sức lao động giản đơn`], 0, `Cơ cấu tiền lương tối thiểu chỉ tính cho tái sản xuất sức lao động (cá nhân, nuôi con, bảo hiểm tuổi già), không gồm lợi nhuận doanh nghiệp.`],
+      [83, `Công nhân A làm công việc hưởng lương thời gian, có hệ số lương vị trí là 3,05. Tiền lương làm căn cứ tính lương vị trí của doanh nghiệp là 2.800.000 đồng/tháng. Chế độ làm việc 44h/tuần. Trong tháng, công nhân A có 2,5 ngày làm thêm vào ngày nghỉ hàng tuần. Tiền lương cho 2,5 ngày làm thêm của công nhân A là:`, [`898.583 đồng`, `1.642.3076 đồng`, `889.583 đồng`, `1.779.166 đồng`], 3, `Chế độ 44h/tuần = 24 ngày. Lương ngày = (3,05 × 2.800.000) / 24 = 355.833,33 đ. Làm thêm ngày nghỉ hàng tuần (200%) = 355.833,33 × 2,5 × 2 = 1.779.166 đồng.`],
+      [84, `Tăng nguồn trả lương là giải pháp nhằm:`, [`Bình ổn giá`, `Tăng tiền lương danh nghĩa`, `Quy định mức phí cho các loại bảo hiểm phù hợp`, `Quy định mức thuế đóng phù hợp`], 1, `Tăng nguồn trả lương giúp tăng trực tiếp mức chi trả bằng tiền (tiền lương danh nghĩa).`],
+      [85, `Nhu cầu tối thiểu được hiểu là …… của mỗi con người về các mặt ăn, ở, mặc, nhu cầu bảo vệ sức khoẻ và duy trì giống nòi...`, [`Nhu cầu`, `Nhu cầu cơ bản`, `Nhu cầu thiết yếu và cơ bản nhất`, `Nhu cầu thiết yếu`], 2, `Nhu cầu tối thiểu là những nhu cầu thiết yếu và cơ bản nhất đảm bảo sự tồn tại và tái sản xuất sức lao động.`],
+      [86, `Biện pháp làm tăng tiền lương danh nghĩa không phải là:`, [`Cải tiến công tác tổ chức - định mức lao động`, `Có chính sách tín dụng, tỷ giá hối đoái đúng đắn`, `Áp dụng khoa học công nghệ tiên tiến vào sản xuất kinh doanh`, `Tăng cường đào tạo, bồi dưỡng nâng cao trình độ`], 1, `Chính sách tín dụng, tỷ giá hối đoái đúng đắn là biện pháp kiềm chế lạm phát, bình ổn giá để tăng tiền lương thực tế.`],
+      [87, `Lương cơ bản là:`, [`Số lượng tiền nhất định mà người sử dụng lao động thỏa thuận trả cho người lao động khi họ bắt đầu thực hiện một công việc`, `Một số lượng tiền nhất định mà người sử dụng lao động thỏa thuận hoặc xác định trả cho người lao động khi họ bắt đầu thực hiện một công việc nào đó`, `Số lượng tiền người lao động khi họ bắt đầu thực hiện một công việc`, `Số lượng tiền nhất định mà người sử dụng lao động trả cho người lao động khi hoàn thành một khối lượng công việc được giao`], 1, `Lương cơ bản là số tiền nhất định được thỏa thuận hoặc xác định trả cho người lao động khi bắt đầu thực hiện một công việc.`],
+      [88, `Tiền lương thực tế không tăng khi:`, [`Tiền lương danh nghĩa không đổi, giá cả hàng hóa tăng`, `Tiền lương danh nghĩa tăng nhanh hơn sự tăng lên của giá cả`, `Tiền lương danh nghĩa tăng, giá cả hàng hóa không đổi`, `Tiền lương danh nghĩa tăng, giá cả hàng hóa giảm xuống`], 0, `Khi lương danh nghĩa đứng yên và giá cả tăng, tiền lương thực tế giảm xuống.`],
+      [89, `Công nhân Liên làm công việc hưởng lương thời gian, có hệ số lương vị trí công việc là 2,95. Tiền lương làm căn cứ tính lương vị trí của doanh nghiệp là 3.000.000 đồng/tháng. Chế độ làm việc 48h/tuần. Trong tháng, công nhân Liên có 3 ngày nghỉ phép năm. Tiền lương nghỉ phép của công nhân Liên là:`, [`1.021.531 đồng`, `1.021.153 đồng`, `1.021.315 đồng`, `1.021.513 đồng`], 1, `Lương 3 ngày phép = (2,95 × 3.000.000 / 26) × 3 = 1.021.153 đồng.`],
+      [90, `Thúc đẩy người lao động học tập nâng cao trình độ thể hiện chức năng nào của tiền lương:`, [`Chức năng xã hội`, `Chức năng bảo hiểm tích lũy`, `Chức năng thước đo giá trị sức lao động`, `Chức năng kích thích`], 3, `Tiền lương gắn với trình độ và năng suất tạo động lực thúc đẩy người lao động học tập nâng cao trình độ (chức năng kích thích).`],
+      [91, `Chỉ số tiền lương danh nghĩa:`, [`Phản ánh sự biến động của tiền lương thực tế`, `Phản ánh sự biến động của thời gian lao động hao phí`, `Phản ánh sự biến động của giá cả hàng hóa, dịch vụ`, `Phản ánh sự biến động của tiền lương danh nghĩa`], 3, `Chỉ số tiền lương danh nghĩa (ILDN = LDN1 / LDN0) đo lường sự biến động của tiền lương danh nghĩa giữa hai kỳ.`],
+      [92, `…… là quan hệ theo hệ số giữa các mức tiền lương cao nhất, trung bình, thấp nhất:`, [`Cơ chế tiền lương`, `Quan hệ tiền lương`, `Bội số lương`, `Thang lương vị trí`], 1, `Quan hệ tiền lương là quan hệ theo hệ số/tỷ lệ giữa các mức tiền lương cao nhất, trung bình và thấp nhất.`],
+      [93, `Tiền lương biến động xoay quanh …… phụ thuộc vào quan hệ cung cầu và giá cả tư liệu sinh hoạt, dịch vụ.`, [`Giá cả dịch vụ`, `Giá cả của sức lao động`, `Giá cả hàng hóa`, `Giá trị sức lao động`], 3, `Tiền lương (giá cả sức lao động) luôn biến động xoay quanh giá trị sức lao động theo quy luật cung – cầu.`],
+      [94, `Công việc A có hệ số lương vị trí là 3,67 với mức sản lượng là 25 sản phẩm/ca. Tiền lương làm căn cứ tính lương vị trí của doanh nghiệp là 3.000.000 đồng/tháng. Chế độ làm việc 26 ngày/tháng. Đơn giá sản phẩm của công việc A là:`, [`22.055,2884 đồng/sản phẩm`, `16.938,4615 đồng/sản phẩm`, `16.983,4615 đồng/sản phẩm`, `22.550,2884 đồng/sản phẩm`], 1, `Đơn giá = (3,67 × 3.000.000) / (26 × 25) = 11.010.000 / 650 = 16.938,4615 đ/sp.`],
+      [95, `Anh Nam được giao làm công việc hưởng lương sản phẩm có hệ số lương theo vị trí công việc là 2,78 với mức sản lượng 20 sản phẩm/ca. Sản lượng thực tế nghiệm thu là 460 sản phẩm. Mức lương làm căn cứ tính lương vị trí là 3.000.000 đồng/tháng. Chế độ làm việc 48h/tuần. Tiền lương sản phẩm của anh Nam là:`, [`7.377.962 đồng`, `7.377.692 đồng`, `6.148.076 đồng`, `6.248.067 đồng`], 1, `Đơn giá = (2,78 × 3.000.000) / (26 × 20) = 16.038,4615 đ/sp. Lương SP = 16.038,4615 × 460 = 7.377.692 đồng.`],
+      [96, `Công nhân Long làm công việc hưởng lương thời gian, có hệ số lương vị trí công việc là 2,66. Tiền lương làm căn cứ tính lương vị trí của doanh nghiệp là 3.100.000 đồng/tháng. Chế độ làm việc 26 ngày/tháng. Trong tháng, công nhân Long có 2 ngày đi học tập kinh nghiệm sản xuất. Tiền lương cho 1 ngày đi học của công nhân Long là:`, [`347.154 đồng`, `327.154 đồng`, `337.154 đồng`, `317.154 đồng`], 3, `Lương 1 ngày = (2,66 × 3.100.000) / 26 = 8.246.000 / 26 = 317.154 đồng.`],
+      [97, `Tiền lương trên thị trường …… được xác định tại điểm cân bằng cung – cầu lao động:`, [`Độc quyền bán sức lao động`, `Cạnh tranh hoàn hảo`, `Song phương`, `Độc quyền mua sức lao động`], 1, `Đặc trưng của thị trường lao động cạnh tranh hoàn hảo là tiền lương được xác định tại điểm cân bằng cung – cầu.`],
+      [98, `Mức lương thấp nhất là mức lương trả cho:`, [`Người lao động có trình độ chuyên môn trung bình`, `Công việc có mức độ phức tạp thấp nhất`, `Lao động trực tiếp sản xuất`, `Mọi lao động phổ thông`], 1, `Trong hệ thống thang bảng lương, bậc 1 (mức lương thấp nhất) trả cho công việc có mức độ phức tạp thấp nhất.`],
+      [99, `Yêu cầu của tiền lương không bao gồm:`, [`Tiền lương phải đóng vai trò chủ yếu trong việc thực hiện quy luật phân phối theo lao động`, `Đảm bảo tốc độ tăng tiền lương bình quân lớn hơn tốc độ tăng năng suất lao động bình quân`, `Sự chênh lệch giữa mức lương cao nhất, trung bình và thấp nhất tạo thành khung lương tổng thể quốc gia phải phản ánh khách quan mức độ phức tạp lao động xã hội`, `Tiền lương phải được xác định dựa trên vị trí công việc, điều kiện lao động, tiêu chuẩn lao động và quy định của pháp luật`], 1, `Yêu cầu đúng là tốc độ tăng năng suất lao động bình quân phải lớn hơn tốc độ tăng tiền lương bình quân.`],
+      [100, `Trên ……, mức lương trên thị trường là căn cứ để người sử dụng lao động quyết định thuê mướn lao động:`, [`Thị trường lao động cạnh tranh hoàn hảo`, `Thị trường lao động độc quyền bán sức lao động`, `Thị trường lao động song phương`, `Thị trường lao động độc quyền mua sức lao động`], 0, `Trên thị trường cạnh tranh hoàn hảo, doanh nghiệp là người chấp nhận giá công trên thị trường để quyết định số lao động thuê mướn.`],
+      [101, `Yếu tố của công việc ảnh hưởng đến tiền lương của người lao động:`, [`Mức độ trung thành với tổ chức`, `Giá trị của công việc`, `Mức độ hoàn thành công việc`, `Kết quả hoạt động của tổ chức`], 1, `Giá trị của công việc phản ánh độ phức tạp, trách nhiệm và điều kiện lao động của vị trí đó.`],
+      [102, `Tiền lương tối thiểu vùng được tính với mức giá tư liệu sinh hoạt:`, [`Cao nhất của vùng`, `Trung bình của vùng`, `Thấp nhất của vùng`, `Tùy theo từng vùng`], 2, `Tiền lương tối thiểu vùng tính ứng với mức giá tư liệu sinh hoạt thấp nhất của vùng.`],
+      [103, `Tiền lương phải được đặt trong mối quan hệ hợp lý với các chỉ tiêu lợi nhuận, ……, sự tăng trưởng kinh tế và các chính sách xã hội.`, [`Năng suất lao động`, `Khoa học công nghệ`, `Đặc điểm của lao động`, `Loại hàng hóa, dịch vụ`], 0, `Tiền lương gắn chặt với năng suất lao động, lợi nhuận doanh nghiệp và tăng trưởng kinh tế.`],
+      [104, `Công việc A có hệ số lương vị trí là 1,85 với mức thời gian 15 phút/sản phẩm. Tiền lương làm căn cứ tính lương vị trí của doanh nghiệp là 4.420.000 đồng/tháng. Doanh nghiệp áp dụng chế độ làm việc 25 ngày/tháng. Đơn giá sản phẩm của công việc A là:`, [`10.221,46 đồng/sản phẩm`, `11.652 đồng/sản phẩm`, `11.805,8333 đồng/sản phẩm`, `10.221,25 đồng/sản phẩm`], 3, `Đơn giá = (1,85 × 4.420.000) / (25 × 480) × 15 = 8.177.000 / 800 = 10.221,25 đ/sp.`],
+      [105, `Tăng tiền lương hợp lý là cơ sở để:`, [`Giảm mức chuẩn nghèo`, `Tiết kiệm chi phí cho doanh nghiệp`, `Thực hiện cân đối cán cân ngân sách`, `Thúc đẩy sản xuất phát triển, góp phần vào tăng trưởng kinh tế`], 3, `Tăng lương hợp lý tạo động lực tăng năng suất, thúc đẩy sản xuất và tiêu dùng xã hội.`],
+      [106, `Một trong những nguyên tắc trả lương:`, [`Đảm bảo tốc độ tăng tiền lương bình quân lớn hơn tốc độ tăng năng suất lao động bình quân`, `Trả lương cần linh hoạt, phù hợp với thị trường`, `Trả lương không phụ thuộc vào thực trạng tài chính`, `Trả lương bình quân chia đều`], 1, `Chính sách trả lương cần linh hoạt, cạnh tranh và phù hợp với biến động của thị trường lao động.`],
+      [107, `Tiền lương tối thiểu là:`, [`Toàn bộ thu nhập`, `Tiền lương danh nghĩa`, `Khoản tiền thưởng`, `Tiền lương thực tế`], 1, `Tiền lương tối thiểu được quy định bằng tiền tệ nên là tiền lương danh nghĩa.`],
+      [108, `Bình ổn giá để tăng tiền lương thực tế không bao gồm:`, [`Giữ giá đồng tiền, không để xảy ra tình trạng lạm phát quá mức cho phép`, `Nâng cao chất lượng nguồn nhân lực xã hội`, `Chính sách tín dụng, tỷ giá hối đoái đúng đắn`, `Quản lý hàng giả, hàng nhái`], 1, `Nâng cao chất lượng nguồn nhân lực là giải pháp tăng tiền lương danh nghĩa, không phải biện pháp bình ổn giá.`],
+      [109, `Khẳng định nào sau đây thể hiện đúng mối quan hệ giữa tiền lương danh nghĩa và tiền lương thực tế:`, [`Chỉ số tiền lương thực tế tỷ lệ nghịch với chỉ số tiền lương danh nghĩa và tỷ lệ thuận với chỉ số giá cả hàng hóa, dịch vụ`, `Chỉ số tiền lương danh nghĩa tỷ lệ thuận với chỉ số tiền lương thực tế và tỷ lệ nghịch với chỉ số giá cả hàng hóa, dịch vụ`, `Chỉ số tiền lương thực tế tỷ lệ thuận với chỉ số tiền lương danh nghĩa và tỷ lệ nghịch với chỉ số giá cả hàng hóa, dịch vụ`, `Chỉ số tiền lương danh nghĩa tỷ lệ thuận với chỉ số tiền lương thực tế và chỉ số giá cả hàng hóa, dịch vụ`], 2, `Công thức ILTT = ILDN / IG nên ILTT tỷ lệ thuận với ILDN và tỷ lệ nghịch với IG.`],
+      [110, `Công việc A có hệ số lương vị trí là 3,45 với mức thời gian 13 phút/sản phẩm. Tiền lương làm căn cứ tính lương vị trí của doanh nghiệp là 3.430.000 đồng/tháng. Doanh nghiệp áp dụng chế độ làm việc 48h/tuần. Đơn giá sản phẩm của công việc A là:`, [`12.326,5625 đồng/sản phẩm`, `12.326,5798 đồng/sản phẩm`, `12.326,6758 đồng/sản phẩm`, `11.652 đồng/sản phẩm`], 0, `Đơn giá = (3,45 × 3.430.000) / (26 × 480) × 13 = 12.326,5625 đ/sp.`],
+      [111, `Tiền lương không được xác định dựa trên:`, [`Kết quả thực hiện công việc`, `Giới tính`, `Năng lực của người lao động`, `Thâm niên công tác`], 1, `Không được phân biệt đối xử về tiền lương dựa trên giới tính.`],
+      [112, `Chị Hòa được giao làm công việc có hệ số lương theo vị trí là 1,85. Tiền lương làm căn cứ tính lương vị trí của doanh nghiệp là 4.420.000 đồng/tháng. Trong tháng, chị Hòa làm 24 ngày công thực tế. Doanh nghiệp áp dụng chế độ làm việc 26 ngày/tháng. Tiền lương thời gian của chị Hòa là:`, [`7.429.620 đồng`, `7.529.600 đồng`, `7.599.000 đồng`, `7.548.000 đồng`], 3, `Lương thời gian = (1,85 × 4.420.000 / 26) × 24 = 314.500 × 24 = 7.548.000 đồng.`],
+      [113, `Làm thay đổi thái độ, động cơ và tinh thần làm việc của người lao động thể hiện chức năng nào của tiền lương:`, [`Chức năng tái sản xuất sức lao động`, `Chức năng bảo hiểm tích lũy`, `Chức năng kích thích`, `Chức năng xã hội`], 2, `Tiền lương tác động trực tiếp đến thái độ, động cơ và hiệu suất làm việc qua chức năng kích thích.`],
+      [114, `Người lao động có khả năng tiết kiệm tiền lương để phục vụ cho các mục đích khác thể hiện chức năng nào của tiền lương:`, [`Chức năng kích thích`, `Chức năng bảo hiểm, tích lũy`, `Chức năng thước đo giá trị sức lao động`, `Chức năng xã hội`], 1, `Khả năng để dành, đóng bảo hiểm và dự phòng rủi ro thuộc chức năng bảo hiểm, tích lũy.`],
+      [115, `Trả lương cho người lao động căn cứ vào:`, [`Khả năng tài chính của doanh nghiệp khác`, `Thời gian làm việc thực tế`, `Cơ cấu nguồn nhân lực của doanh nghiệp`, `Giới tính`], 1, `Tiền lương thời gian trả dựa trên thời gian làm việc thực tế của người lao động.`],
+      [116, `Cơ sở để trả lương sản phẩm cho người lao động là:`, [`Mức lương ngày và ngày làm việc thực tế`, `Đơn giá sản phẩm và số lượng sản phẩm thực tế`, `Mức lương ngày và sản phẩm thực tế`, `Đơn giá sản phẩm và ngày làm việc thực tế`], 1, `Lương sản phẩm = Đơn giá sản phẩm × Số lượng sản phẩm thực tế đạt chuẩn.`],
+      [117, `Quan hệ tiền lương được hiểu là quan hệ …… giữa các mức tiền lương:`, [`Tương quan`, `Theo hệ số`, `Theo tỷ lệ`, `Ràng buộc`], 1, `Quan hệ tiền lương là quan hệ theo hệ số giữa các mức lương cao nhất, trung bình và thấp nhất.`],
+      [118, `Căn cứ trả lương sản phẩm không phải là:`, [`Đơn giá tiền lương trên một đơn vị sản phẩm`, `Thời gian làm việc thực tế`, `Sản lượng thực tế`, `Mức sản lượng được giao`], 1, `Thời gian làm việc thực tế là căn cứ trả lương thời gian, không phải lương sản phẩm.`],
+      [119, `Điều kiện áp dụng trả lương sản phẩm không bao gồm:`, [`Xác định đơn giá sản phẩm chính xác`, `Mức lương theo vị trí công việc phải được xây dựng hợp lý khoa học`, `Chấm công lao động chính xác`, `Xây dựng mức lao động khoa học tiên tiến`], 2, `Chấm công thời gian chính xác phục vụ trả lương theo thời gian.`],
+      [120, `Điều kiện áp dụng trả lương sản phẩm:`, [`Phải xác định mức lương tối thiểu chính xác`, `Mức lương công việc theo vị trí phải được xây dựng hợp lý khoa học`, `Xác định thời gian làm việc chính xác`, `Xác định thời gian ngừng việc chính xác`], 1, `Mức lương theo vị trí công việc là cơ sở tính đơn giá sản phẩm chính xác.`],
+      [121, `Tiền lương là …… được hình thành trên cơ sở thỏa thuận giữa người sử dụng lao động và người lao động khi người lao động thực hiện một khối lượng công việc nhất định, phù hợp với quy luật cung cầu và các quy định của pháp luật.`, [`Giá cả của sức lao động`, `Giá trị sức lao động`, `Giá cả hàng hóa`, `Giá cả dịch vụ`], 0, `Về bản chất kinh tế thị trường, tiền lương là giá cả của hàng hóa sức lao động.`],
+      [122, `Thích ứng với công việc có cường độ nhẹ nhàng nhất là một đặc trưng của:`, [`Tiền lương thực tế`, `Tiền lương danh nghĩa`, `Tiền lương tối thiểu`, `Phụ cấp lương`], 2, `Tiền lương tối thiểu tính cho công việc giản đơn nhất với cường độ lao động nhẹ nhàng nhất.`],
+      [123, `Tiền lương tối thiểu vùng được tính với mức giá tư liệu sinh hoạt:`, [`Cao nhất của vùng`, `Trung bình của vùng`, `Thấp nhất của vùng`, `Tùy theo từng vùng`], 2, `Tiền lương tối thiểu vùng tính theo mức giá tư liệu sinh hoạt thấp nhất của vùng.`],
+      [124, `Tiền lương trên thị trường …… được xác định tại điểm cân bằng cung - cầu lao động trên thị trường:`, [`Cạnh tranh hoàn hảo`, `Độc quyền mua sức lao động`, `Độc quyền bán sức lao động`, `Song phương`], 0, `Thị trường cạnh tranh hoàn hảo xác định tiền lương tại điểm cân bằng cung – cầu.`],
+      [125, `Đặc điểm của tiền lương trên thị trường lao động độc quyền bán sức lao động:`, [`Bằng mức lương cân bằng trên thị trường`, `Thường có xu hướng thấp hơn mức lương cân bằng do người sử dụng quyết định`, `Thường có xu hướng cao hơn mức lương cân bằng trên thị trường do Công đoàn điều chỉnh`, `Do hai bên tự thương lượng`], 2, `Khi Công đoàn độc quyền cung ứng sức lao động, lương có xu hướng cao hơn mức cân bằng.`],
+      [126, `Cơ chế xác định tiền lương trên thị trường lao động độc quyền mua sức lao động?`, [`Tiền lương do người sử dụng lao động quyết định`, `Tiền lương được xác định theo cơ chế hai bên`, `Tiền lương được xác định theo cơ chế ba bên`, `Tiền lương do Công đoàn điều chỉnh`], 0, `Trên thị trường độc quyền mua, người sử dụng lao động có vị thế chi phối quyết định mức lương.`],
+      [127, `Cơ chế xác định tiền lương trên thị trường lao động song phương?`, [`Tiền lương do thị trường quyết định`, `Tiền lương được xác định theo cơ chế hai bên`, `Tiền lương được xác định theo cơ chế ba bên`, `Tiền lương do Công đoàn điều chỉnh`], 1, `Thị trường song phương xác định lương qua thương lượng giữa hai bên (Công đoàn và NSDLĐ).`],
+      [128, `Người lao động làm công việc …… thì được hưởng mức lương tối thiểu:`, [`Đơn giản nhất, trong điều kiện lao động bình thường và chưa qua đào tạo nghề`, `Đơn giản nhất, trong điều kiện lao động bình thường`, `Đơn giản nhất`, `Đơn giản nhất và chưa qua đào tạo nghề`], 0, `Mức lương tối thiểu áp dụng cho công việc giản đơn nhất, điều kiện bình thường, chưa qua đào tạo.`],
+      [129, `Để phát huy chức năng kích thích của tiền lương:`, [`Chỉ cần trả lương thỏa mãn nhu cầu của người lao động`, `Chỉ cần thỏa mãn nhu cầu của người sử dụng lao động`, `Cần trả lương công bằng và hợp lý`, `Cần quan tâm nhiều đến mức lương cơ bản hơn là phương án chia lương`], 2, `Trả lương công bằng, gắn với kết quả làm việc mới tạo động lực và phát huy chức năng kích thích.`],
+      [130, `Điều chỉnh tăng tiền lương tối thiểu sẽ:`, [`Làm tăng tiền lương danh nghĩa`, `Làm giảm tiền lương danh nghĩa`, `Không ảnh hưởng đến giá cả`, `Làm giảm tiền lương thực tế`], 0, `Tăng lương tối thiểu làm tăng mặt bằng tiền lương danh nghĩa.`],
+      [131, `Tiền lương tối thiểu phải đảm bảo …… cho người lao động:`, [`Mức sống tối thiểu`, `Cơ hội học tập nâng cao trình độ`, `Mức sống cao`, `Giải quyết việc làm`], 0, `Nguyên tắc cốt lõi của tiền lương tối thiểu là bảo đảm mức sống tối thiểu cho NLĐ và gia đình.`],
+      [132, `Lương theo công việc là:`, [`Khả năng làm việc của người lao động`, `Mức lương được xác định dựa trên giá trị công việc`, `Mức lương được xác định dựa trên đánh giá năng lực của người lao động`, `Mức lương được xác định dựa trên lương cơ sở`], 1, `Lương theo vị trí công việc (P1) được xác định dựa trên kết quả đánh giá giá trị công việc.`],
+      [133, `Công việc A có hệ số lương vị trí là 1,77 với mức thời gian 25 phút/sản phẩm. Tiền lương làm căn cứ tính lương vị trí của doanh nghiệp là 3.920.000 đồng/tháng. Doanh nghiệp áp dụng chế độ làm việc 48h/tuần. Đơn giá sản phẩm của công việc A là:`, [`11.378,0385 đồng/sản phẩm`, `15.899,0385 đồng/sản phẩm`, `13.899,0385 đồng/sản phẩm`, `11.652,0385 đồng/sản phẩm`], 2, `Đơn giá = (1,77 × 3.920.000) / (26 × 480) × 25 = 13.899,0385 đ/sp.`],
+      [134, `Công việc A có hệ số lương vị trí công việc là 3,46 với mức sản lượng 12 sản phẩm/ca. Tiền lương làm căn cứ tính lương vị trí của doanh nghiệp là 3.000.000 đồng/tháng. Doanh nghiệp áp dụng chế độ làm việc 26 ngày/tháng. Đơn giá sản phẩm của công việc A là:`, [`33.269,3207 đồng/sản phẩm`, `33.269,2307 đồng/sản phẩm`, `33.269,6807 đồng/sản phẩm`, `33.288,3207 đồng/sản phẩm`], 1, `Đơn giá = (3,46 × 3.000.000) / (26 × 12) = 33.269,2307 đ/sp.`],
+      [135, `Anh Nam được giao làm công việc hưởng lương sản phẩm có hệ số lương theo vị trí công việc là 2,78 với mức sản lượng 20 sản phẩm/ca. Sản lượng thực tế nghiệm thu là 460 sản phẩm. Mức lương làm căn cứ tính lương vị trí là 3.000.000 đồng/tháng. Chế độ làm việc 48h/tuần. Tiền lương sản phẩm của anh Nam là:`, [`6.148.076 đồng`, `6.248.067 đồng`, `7.377.962 đồng`, `7.377.692 đồng`], 3, `Đơn giá = (2,78 × 3.000.000) / (26 × 20) = 16.038,4615 đ/sp. Lương = 16.038,4615 × 460 = 7.377.692 đồng.`],
+      [136, `Công nhân A được giao làm công việc hưởng lương sản phẩm có mức lương theo vị trí công việc là 7.350.000 đồng/tháng với mức sản lượng 20 sản phẩm/ca. Trong tháng, công nhân A có 20 ngày công làm lương sản phẩm với hệ số hoàn thành mức là 1,15. Doanh nghiệp áp dụng chế độ 44h/tuần. Tiền lương sản phẩm công nhân A là:`, [`7.043.750 đồng`, `7.043.576 đồng`, `6.980.625 đồng`, `6.980.765 đồng`], 0, `44h/tuần = 24 ngày. Đơn giá = 7.350.000 / (24 × 20) = 15.312,5 đ/sp. Lương SP = 15.312,5 × 20 × 20 × 1,15 = 7.043.750 đồng.`],
+      [137, `Công nhân Liên làm công việc hưởng lương sản phẩm có mức lương theo vị trí công việc là 7.850.000 đồng với mức thời gian 15 phút/sản phẩm. Trong tháng, công nhân Liên có 25 ngày công làm lương sản phẩm và vượt mức giao 11%. Doanh nghiệp áp dụng chế độ làm việc 26 ngày/tháng. Tiền lương sản phẩm của công nhân Liên là:`, [`8.528.846 đồng`, `8.522.986 đồng`, `8.378.365 đồng`, `8.952.885 đồng`], 2, `Mức SL = 480 / 15 = 32 sp/ca. Đơn giá = 7.850.000 / (26 × 32) = 9.435,09615 đ/sp. Lương = 9.435,09615 × 25 × 32 × 1,11 = 8.378.365 đồng.`],
+      [138, `Anh Tuấn được giao làm công việc có hệ số lương theo vị trí là 1,77. Tiền lương làm căn cứ tính lương vị trí của doanh nghiệp là 3.920.000 đồng/tháng. Trong tháng, anh Tuấn làm đủ ngày công theo quy định. Doanh nghiệp áp dụng chế độ làm việc 25 ngày/tháng. Tiền lương thời gian của anh Tuấn là:`, [`6.110.564 đồng`, `6.310.154 đồng`, `6.830.464 đồng`, `6.938.400 đồng`], 3, `Làm đủ ngày công chế độ nên hưởng nguyên lương tháng = 1,77 × 3.920.000 = 6.938.400 đồng.`],
+      [139, `Công nhân Vân làm công việc hưởng lương thời gian, có hệ số lương vị trí là 2,96. Tiền lương làm căn cứ tính lương vị trí của doanh nghiệp là 2.500.000 đồng/tháng. Chế độ làm việc 48h/tuần. Trong tháng, công nhân Vân có 1,5 ngày làm thêm vào ngày lễ. Tiền lương cho 1,5 ngày làm thêm của công nhân Vân là:`, [`1.280.769 đồng`, `1.280.796 đồng`, `1.707.629 đồng`, `1.707.692 đồng`], 0, `Lương ngày = (2,96 × 2.500.000) / 26 = 284.615,38 đ. Tiền làm thêm ngày lễ (300% theo Điều 98 BLLĐ) = 284.615,38 × 1,5 × 3 = 1.280.769 đồng (nếu cộng cả 100% lương ngày lễ gốc là 1.707.692 đồng).`],
+      [140, `Công nhân A làm công việc hưởng lương thời gian, có hệ số lương vị trí là 2,35. Tiền lương làm căn cứ tính lương vị trí của doanh nghiệp là 3.100.000 đồng/tháng. Chế độ làm việc 44h/tuần. Trong tháng, công nhân A có 4 giờ làm thêm vào chủ nhật. Tiền lương cho 4 giờ làm thêm của công nhân A là:`, [`291.400 đồng`, `218.550 đồng`, `280.192 đồng`, `303.541 đồng`], 3, `44h/tuần = 24 ngày (192 giờ). Lương giờ = (2,35 × 3.100.000) / 192 = 37.942,71 đ. Làm thêm chủ nhật (200%) = 37.942,71 × 4 × 2 = 303.541 đồng.`],
+      [141, `Công nhân A làm công việc hưởng lương thời gian, có hệ số lương vị trí công việc là 2,85. Tiền lương làm căn cứ tính lương vị trí của doanh nghiệp là 2.900.000 đồng/tháng. Chế độ làm việc 26 ngày/tháng. Trong tháng, công nhân A có 1 ngày ngừng việc do mất điện (biết ngừng việc được hưởng 75% lương). Tiền lương cho 1 ngày ngừng việc của công nhân A là:`, [`283.413 đồng`, `283.431 đồng`, `238.413 đồng`, `228.431 đồng`], 2, `Lương 1 ngày ngừng việc = (2,85 × 2.900.000 / 26) × 0,75 = 238.413 đồng.`],
+      [142, `Công nhân Phương làm công việc hưởng lương thời gian, có hệ số lương vị trí công việc là 3,12. Tiền lương làm căn cứ tính lương vị trí của doanh nghiệp là 3.150.000 đồng/tháng. Chế độ làm việc 48h/tuần. Trong tháng công nhân Phương được nghỉ lễ 2 ngày. Tiền lương nghỉ lễ của công nhân Phương là:`, [`756.000 đồng`, `856.000 đồng`, `956.000 đồng`, `656.000 đồng`], 0, `Lương 2 ngày nghỉ lễ = (3,12 × 3.150.000 / 26) × 2 = 756.000 đồng.`],
+      [143, `Công nhân A làm công việc hưởng lương thời gian, có hệ số lương vị trí công việc là 2,06. Tiền lương làm căn cứ tính lương vị trí của doanh nghiệp là 3.500.000 đồng/tháng. Chế độ làm việc 46h/tuần. Trong tháng, công nhân A có 2 ngày nghỉ phép năm. Tiền lương cho 2 ngày nghỉ phép của công nhân A là:`, [`576.800 đồng`, `554.615 đồng`, `532.000 đồng`, `523.000 đồng`], 0, `46h/tuần = 25 ngày. Lương 2 ngày phép = (2,06 × 3.500.000 / 25) × 2 = 576.800 đồng.`],
+      [144, `Công nhân Hằng làm công việc hưởng lương thời gian, có hệ số lương vị trí công việc là 2,12. Tiền lương làm căn cứ tính lương vị trí của doanh nghiệp là 3.200.000 đồng/tháng. Chế độ làm việc 48h/tuần. Trong tháng, công nhân Hằng có 2 ngày nghỉ việc riêng có lương. Tiền lương nghỉ việc riêng của công nhân Hằng là:`, [`521.864 đồng`, `221.846 đồng`, `321.846 đồng`, `521.846 đồng`], 3, `Nghỉ việc riêng có lương hưởng 100% lương: (2,12 × 3.200.000 / 26) × 2 = 521.846 đồng.`],
+      [145, `Công nhân Liên làm công việc hưởng lương thời gian, có hệ số lương vị trí công việc là 2,95. Tiền lương làm căn cứ tính lương vị trí của doanh nghiệp là 3.100.000 đồng/tháng. Doanh nghiệp áp dụng chế độ làm việc 48 giờ/tuần. Trong tháng, công nhân Liên có 24 ngày làm việc thực tế và 1 ngày làm thêm vào chủ nhật. Tiền lương thời gian và tiền lương làm thêm của công nhân Liên là:`, [`8.441.538 và 703.462 đồng`, `8.110.385 và 621.153 đồng`, `8.021.531 và 638.984 đồng`, `8.441.538 và 738.489 đồng`], 0, `Lương ngày = (2,95 × 3.100.000) / 26 = 351.730,77 đ. 24 ngày = 8.441.538 đ; 1 ngày chủ nhật (200%) = 703.462 đồng.`],
+      [146, `“Bảo đảm sức mua cho các mức lương khác trước sự gia tăng của lạm phát” là vai trò của:`, [`Tiền lương theo vị trí công việc`, `Tiền lương cơ bản`, `Tiền lương tối thiểu`, `Vai trò của Công đoàn ngành`], 2, `Tiền lương tối thiểu là sàn bảo đảm sức mua và kích hoạt điều chỉnh các mức lương khác khi lạm phát tăng.`],
+      [147, `Ngừng việc do lỗi của người lao động thì người lao động đó:`, [`Được trả lương theo thỏa thuận nhưng không được thấp hơn tiền lương tối thiểu Nhà nước quy định`, `Được trả đủ tiền lương theo hợp đồng lao động`, `Không được trả lương`, `Được trả 75% lương theo hợp đồng lao động`], 2, `Theo Điều 99 BLLĐ, ngừng việc do lỗi của người lao động thì không được trả lương.`],
+      [148, `Ngừng việc do nguyên nhân khách quan từ 14 ngày trở lên thì người lao động được trả:`, [`Lương theo thỏa thuận nhưng phải đảm bảo tiền lương ngừng việc trong 14 ngày đầu tiên không thấp hơn mức lương tối thiểu Nhà nước quy định`, `80% lương theo hợp đồng lao động`, `Theo thỏa thuận nhưng không được thấp hơn mức lương tối thiểu Nhà nước quy định`, `Nguyên lương và phụ cấp nếu có`], 0, `Theo khoản 3 Điều 99 BLLĐ, tiền lương ngừng việc trong 14 ngày đầu tiên không được thấp hơn mức lương tối thiểu.`],
+      [149, `Công việc A có hệ số lương vị trí công việc là 3,46 với mức sản lượng 12 sản phẩm/ca. Tiền lương làm căn cứ tính lương vị trí của doanh nghiệp là 3.000.000 đồng/tháng. Doanh nghiệp áp dụng chế độ làm việc 26 ngày/tháng. Đơn giá sản phẩm của công việc A là:`, [`33.269,3207 đồng/sản phẩm`, `33.269,2307 đồng/sản phẩm`, `33.269,6807 đồng/sản phẩm`, `33.288,3207 đồng/sản phẩm`], 1, `Đơn giá = (3,46 × 3.000.000) / (26 × 12) = 33.269,2307 đ/sp.`],
+      [150, `Năng lực của người lao động là cơ sở xác định:`, [`Tiền lương tối thiểu`, `Phụ cấp`, `Lương cơ bản`, `Tiền thưởng`], 2, `Năng lực người lao động là cơ sở để xếp bậc và xác định lương cơ bản.`],
+      [151, `Cơ sở xác định lương cơ bản là:`, [`Mức tiền lương trên thị trường lao động`, `Phụ cấp lương`, `Thời gian làm thêm của người lao động`, `Tiền thưởng`], 0, `Lương cơ bản được xây dựng dựa trên mặt bằng tiền lương trên thị trường lao động, giá trị công việc và năng lực.`],
+      [152, `Tiền lương đóng vai trò chủ yếu trong việc thực hiện quy luật:`, [`Phân phối theo lao động`, `Cung - Cầu lao động`, `Cung - Cầu về sản phẩm`, `Cung - Cầu về dịch vụ`], 0, `Tiền lương là công cụ chủ yếu thực hiện quy luật phân phối theo lao động.`],
+      [153, `Vai trò của phụ cấp lương không phải là:`, [`Bù đắp hao phí cho người lao động`, `Thu hút lao động đến làm việc vùng kinh tế mới`, `Khuyến khích phát triển các ngành nghề hoặc các lĩnh vực ưu tiên`, `Cơ sở để xác định tiền lương thực tế cho người lao động`], 3, `Phụ cấp không phải là cơ sở để xác định tiền lương thực tế.`],
+      [154, `Doanh nghiệp hoạt động trên địa bàn nào thì áp dụng mức lương tối thiểu tại địa bàn đó là một nguyên tắc áp dụng:`, [`Mức lương tối thiểu vùng`, `Mức lương tối thiểu ngành`, `Mức lương tối thiểu doanh nghiệp`, `Mức lương cơ sở`], 0, `Đây là nguyên tắc áp dụng mức lương tối thiểu vùng theo Nghị định của Chính phủ.`],
+      [155, `Đảm bảo mức sống tối thiểu cho người lao động là vai trò của:`, [`Tiền lương tối thiểu`, `Tiền lương danh nghĩa`, `Tiền thưởng`, `Tiền lương thực tế`], 0, `Tiền lương tối thiểu nhằm đảm bảo mức sống tối thiểu cho người lao động làm công việc giản đơn nhất.`],
+      [156, `Yếu tố bên trong doanh nghiệp ảnh hưởng đến tiền lương của người lao động:`, [`Chính sách, pháp luật của nhà nước`, `Chính sách nhân sự của doanh nghiệp`, `Quy luật cung cầu lao động`, `Quy luật giá cả - giá trị`], 1, `Chính sách nhân sự thuộc yếu tố nội bộ doanh nghiệp.`],
+      [157, `Tiền lương danh nghĩa là …… mà người sử dụng lao động trả cho người lao động khi người lao động đã thực hiện công việc được giao.`, [`Số lượng tư liệu hàng hóa, dịch vụ`, `Số lượng tiền`, `Số lượng thời gian lao động hao phí`, `Lượng giá trị hàng hóa`], 1, `Tiền lương danh nghĩa là số lượng tiền tệ trả cho người lao động.`],
+      [158, `Tăng cường hợp tác quốc tế về lĩnh vực lao động là giải pháp nhằm:`, [`Quy định mức thuế phù hợp`, `Bình ổn giá`, `Tăng tiền lương danh nghĩa`, `Quy định mức phí cho các loại bảo hiểm phù hợp`], 2, `Hợp tác quốc tế về lao động giúp mở rộng việc làm, tiếp thu công nghệ và tăng tiền lương danh nghĩa.`],
+      [159, `Các bên tham gia thị trường lao động độc quyền mua sức lao động là:`, [`Người lao động, Công đoàn và người sử dụng lao động`, `Công đoàn và người sử dụng lao động`, `Người lao động, người sử dụng lao động và Chính phủ`, `Người lao động và người sử dụng lao động`], 3, `Thị trường độc quyền mua chỉ gồm người lao động và người sử dụng lao động.`],
+      [160, `Tiền lương cơ sở không phải là:`, [`Căn cứ xác định mức lương tối thiểu doanh nghiệp`, `Căn cứ để xác định mức lương đóng bảo hiểm xã hội trong khu vực công`, `Căn cứ để Nhà nước xác định mức trợ cấp cho người có công`, `Căn cứ bắt buộc để tính lương cơ bản cho cán bộ, công chức, viên chức`], 0, `Doanh nghiệp áp dụng lương tối thiểu vùng, không dùng lương cơ sở làm căn cứ xác định lương tối thiểu doanh nghiệp.`],
+      [161, `Giải pháp Nhà nước cần làm để tăng tiền lương danh nghĩa:`, [`Tăng cường quản lý thị trường chống hàng giả, hàng lậu`, `Có chính sách tín dụng tỷ giá hối đoái đúng đắn`, `Tăng cường đào tạo nâng cao trình độ người lao động`, `Quản lý chặt niêm yết giá và bán theo giá niêm yết`], 2, `Đào tạo nâng cao trình độ làm tăng năng suất lao động, qua đó tăng tiền lương danh nghĩa; 3 phương án kia nhằm bình ổn giá.`],
+      [162, `Giảm lãi suất ngân hàng sẽ tác động đến:`, [`Tiền lương thực tế`, `Tiền lương danh nghĩa`, `Tiền thưởng trong doanh nghiệp`, `Tiền lương cơ sở`], 1, `Giảm lãi suất khuyến khích doanh nghiệp vay vốn mở rộng sản xuất, tăng cầu lao động và tiền lương danh nghĩa (hoặc tác động gián tiếp đến cung tiền).`],
+      [163, `Tiền lương tối thiểu vùng của Việt Nam hiện hành quy định cho:`, [`Doanh nghiệp`, `Các tổ chức công`, `Cả doanh nghiệp và các tổ chức công`, `Lực lượng vũ trang`], 0, `Lương tối thiểu vùng áp dụng cho người lao động làm việc theo hợp đồng lao động tại doanh nghiệp.`],
+      [164, `Người lao động không được hưởng phụ cấp trách nhiệm công việc khi:`, [`Thôi làm công việc có phụ cấp trách nhiệm công việc từ 1 tháng trở lên`, `Thôi làm công việc có phụ cấp trách nhiệm công việc sau 1 tuần`, `Chuyển sang công việc mới`, `Thôi làm công việc có phụ cấp trách nhiệm công việc`], 0, `Theo quy định khu vực công, khi thôi làm công việc có phụ cấp trách nhiệm từ 1 tháng trở lên thì thôi hưởng phụ cấp đó.`],
+      [165, `Tiền lương cho những ngày nghỉ phép không phải là:`, [`Tiền lương thực tế`, `Tiền lương danh nghĩa`, `Một trong những khoản thu nhập của người lao động`, `Số lượng tiền trả cho người lao động khi họ được nghỉ hàng năm theo quy định`], 0, `Tiền lương nghỉ phép được chi trả bằng tiền nên là tiền lương danh nghĩa và thu nhập, không phải tiền lương thực tế.`],
+      [166, `Trong khu vực công làm công việc độc hại nguy hiểm 4 giờ trong một ca làm việc thì:`, [`Được tính nửa ngày làm việc`, `Được tính cả ngày làm việc`, `Không được tính`, `Được nghỉ bù 4 giờ làm việc`], 1, `Theo Thông tư 07/2005/TT-BNV, làm việc thực tế dưới 4 giờ tính nửa ngày, từ 4 giờ trở lên trong ca tính cả ngày làm việc.`],
+      [167, `Tiền lương trả cho người lao động vào những ngày nghỉ lễ Tết:`, [`Hưởng nguyên lương`, `Không được hưởng lương`, `Được hưởng 50% lương thỏa thuận`, `Hưởng 200% lương`], 0, `Theo Điều 112 BLLĐ, người lao động nghỉ làm việc trong ngày lễ, Tết được hưởng nguyên lương.`],
+      [168, `Thang lương trong doanh nghiệp là do:`, [`Nhà nước quy định`, `Người lao động xây dựng`, `Doanh nghiệp xây dựng`, `Công đoàn xây dựng`], 2, `Theo Điều 93 BLLĐ, người sử dụng lao động (doanh nghiệp) có quyền tự chủ xây dựng thang lương, bảng lương.`],
+      [169, `Anh Long được giao công việc hưởng lương thời gian, có hệ số lương theo vị trí là 3,32. Tiền lương làm căn cứ tính lương vị trí của doanh nghiệp là 3.500.000 đồng/tháng. Doanh nghiệp áp dụng chế độ làm việc 25 ngày/tháng. Trong tháng anh Long làm đủ ngày làm công chế độ. Tiền lương thời gian tháng của anh Long là:`, [`11.620.000 đồng`, `11.820.000 đồng`, `11.680.000 đồng`, `11.420.500 đồng`], 0, `Làm đủ ngày công chế độ nên hưởng đủ = 3,32 × 3.500.000 = 11.620.000 đồng.`],
+      [170, `Công việc A có hệ số lương vị trí là 3,78 với mức thời gian là 17 phút/sản phẩm. Tiền lương làm căn cứ tính lương vị trí của doanh nghiệp là 3.300.000 đồng/tháng. Doanh nghiệp áp dụng chế độ làm việc 26 ngày/tháng. Đơn giá sản phẩm của công việc A là:`, [`18.721,8269 đồng`, `16.991,8269 đồng`, `16.705,8269 đồng`, `16.652,8269 đồng`], 1, `Đơn giá = (3,78 × 3.300.000) / (26 × 480) × 17 = 16.991,8269 đồng/sp.`],
+      [171, `Chị Minh làm công việc hưởng lương sản phẩm có đơn giá là 9.938,9743 đồng/sản phẩm với mức thời gian 20 phút/sản phẩm. Trong tháng chị Minh có 25 ngày công làm lương sản phẩm với hệ số hoàn thành mức là 1,15. Doanh nghiệp áp dụng chế độ làm việc 48 giờ/tuần. Tiền lương sản phẩm của chị Minh là:`, [`6.339.567 đồng`, `6.839.867 đồng`, `6.288.942 đồng`, `6.857.892 đồng`], 3, `Mức SL = 480 / 20 = 24 sp/ca. SL thực tế = 25 × 24 × 1,15 = 690 sp. Lương = 690 × 9.938,9743 = 6.857.892 đồng.`],
+      [172, `Trong khu vực công phụ cấp thu hút được tính trên:`, [`Tổng thu nhập`, `Mức lương hiện hưởng, bao gồm cả phụ cấp chức vụ lãnh đạo và phụ cấp thâm niên vượt khung (nếu có)`, `Mức lương tối thiểu`, `Đơn giá tiền lương`], 1, `Phụ cấp thu hút tính theo tỷ lệ % trên mức lương hiện hưởng cộng phụ cấp chức vụ lãnh đạo và phụ cấp thâm niên vượt khung (nếu có).`],
+      [173, `Tổ chức phục vụ tốt nơi làm việc là điều kiện để:`, [`Trả lương sản phẩm`, `Trả lương thời gian`, `Trả thưởng`, `Trả lương nghỉ phép`], 0, `Tổ chức và phục vụ tốt nơi làm việc giúp đảm bảo cung ứng vật tư liên tục để trả lương theo sản phẩm hiệu quả.`],
+      [174, `Người lao động được trả ít nhất bằng 150% theo đơn giá tiền lương hoặc tiền lương thực trả theo công việc đang làm khi:`, [`Làm thêm vào ngày thường`, `Làm thêm vào ngày nghỉ hàng tuần`, `Làm thêm vào ngày lễ`, `Làm thêm bù đắp tổn thất do thời gian ngừng việc`], 0, `Làm thêm vào ngày thường được hưởng ít nhất bằng 150% tiền lương giờ thực trả.`],
+      [175, `Các bên tham gia thị trường lao động độc quyền mua sức lao động:`, [`Người lao động, Công đoàn và người sử dụng lao động`, `Công đoàn và người sử dụng lao động`, `Người lao động, người sử dụng lao động và Chính phủ`, `Người lao động và người sử dụng lao động`], 3, `Chỉ có người lao động (độc lập) và người sử dụng lao động (liên kết/độc quyền mua).`],
+      [176, `Trên thị trường lao động …… mức lương trên thị trường là căn cứ để người sử dụng lao động quyết định thuê mướn người lao động:`, [`Song phương`, `Độc quyền bán sức lao động`, `Độc quyền mua sức lao động`, `Cạnh tranh hoàn hảo`], 3, `Trên thị trường cạnh tranh hoàn hảo, NSDLĐ dựa vào mức lương cân bằng thị trường để quyết định quy mô thuê lao động.`],
+      [177, `Trên thị trường lao động độc quyền bán sức lao động tiền lương do …… quyết định:`, [`Người sử dụng lao động`, `Công đoàn`, `Chính phủ`, `Thị trường`], 1, `Trên thị trường độc quyền bán, Công đoàn đại diện tập thể người lao động có quyền chi phối mức tiền lương.`],
+      [178, `Chị Tuệ được giao làm công việc hưởng lương thời gian với tiền lương thỏa thuận theo vị trí là 6.800.000 đồng/tháng. Trong tháng, chị Tuệ ngừng việc 2 ngày do mất điện hưởng 70%. Doanh nghiệp áp dụng chế độ làm việc 25 ngày/tháng. Tiền lương ngày ngừng việc của chị Tuệ là:`, [`303.077 đồng`, `286.376 đồng`, `387.227 đồng`, `380.800 đồng`], 3, `Lương 2 ngày ngừng việc = (6.800.000 / 25) × 2 × 0,7 = 272.000 × 1,4 = 380.800 đồng.`],
+      [179, `Công nhân Hiền làm công việc lương thời gian, có mức lương vị trí công việc là 7.050.000 đồng/tháng. Chế độ làm việc 25 ngày/tháng. Trong tháng công nhân Hiền có 5 giờ làm đêm, hưởng tỉ lệ làm đêm 32%. Tiền lương thời gian cho 5 giờ làm đêm của công nhân Hiền là:`, [`223.701 đồng`, `229.125 đồng`, `232.650 đồng`, `176.250 đồng`], 2, `Lương giờ = 7.050.000 / (25 × 8) = 35.250 đ/giờ. Lương 5 giờ đêm (132%) = 35.250 × 5 × 1,32 = 232.650 đồng.`],
+      [180, `Tạo tiền đề cho sự phát triển của con người và thúc đẩy xã hội phát triển thể hiện chức năng nào của tiền lương:`, [`Chức năng thước đo giá trị sức lao động`, `Chức năng bảo hiểm, tích lũy`, `Chức năng xã hội`, `Chức năng kích thích`], 2, `Đảm bảo công bằng, ổn định đời sống và thúc đẩy xã hội phát triển là chức năng xã hội của tiền lương.`],
+      [181, `Tiền lương phải đóng vai trò chủ yếu trong việc thực hiện quy luật:`, [`Phân phối theo lao động`, `Cung - Cầu lao động`, `Cung - Cầu về sản phẩm`, `Cung - Cầu về dịch vụ`], 0, `Tiền lương thực hiện quy luật phân phối theo lao động (làm nhiều hưởng nhiều, chất lượng cao hưởng cao).`],
+      [182, `Phòng ngừa rủi ro trong cuộc sống thể hiện chức năng nào của tiền lương:`, [`Chức năng thước đo giá trị sức lao động`, `Chức năng bảo hiểm tích lũy`, `Chức năng xã hội`, `Chức năng kích thích`], 1, `Phòng ngừa rủi ro, ốm đau, tuổi già là nội dung của chức năng bảo hiểm tích lũy.`],
+      [183, `Lương cơ bản theo năng lực xác định dựa trên:`, [`Kiến thức, kỹ năng, thái độ của người lao động`, `Giá trị công việc`, `Kết quả làm việc`, `Hiệu quả hoạt động sản xuất kinh doanh`], 0, `Năng lực (Competency - P2) được đo bằng bộ ba kiến thức, kỹ năng và thái độ (KSA).`],
+      [184, `Khung năng lực của người lao động là cơ sở để xác định:`, [`Lương theo năng lực`, `Lương theo giá trị công việc`, `Lương theo kết quả thực hiện công việc`, `Lương tối thiểu vùng`], 0, `Khung năng lực dùng để đánh giá và trả lương theo năng lực (P2).`],
+      [185, `Phụ cấp lương là:`, [`Khoản tiền người lao động nhận được theo vị trí làm việc được phân công`, `Khoản tiền lương bổ sung khi lương cơ bản chưa tính hết các yếu tố không ổn định`, `Khoản bổ sung cho tiền thưởng`, `Khoản tiền thưởng theo thành tích của người lao động`], 1, `Phụ cấp lương bù đắp các yếu tố điều kiện lao động, địa bàn, trách nhiệm không ổn định chưa có trong lương cơ bản.`],
+      [186, `Lãnh đạo doanh nghiệp có vai trò:`, [`Thực hiện triển khai chính sách tiền lương trong doanh nghiệp`, `Tham mưu tư vấn chính sách tiền lương trong doanh nghiệp`, `Quyết định chính sách tiền lương trong doanh nghiệp`, `Trực tiếp xây dựng chính sách tiền lương trong doanh nghiệp`], 2, `Lãnh đạo doanh nghiệp là người phê duyệt, quyết định chính sách tiền lương (bộ phận nhân sự tham mưu xây dựng).`],
+      [187, `Anh Tuân được giao công việc hưởng lương thời gian, có hệ số lương vị trí công việc là 2,65. Tiền lương làm căn cứ tính lương vị trí của doanh nghiệp là 3.000.000 đồng/tháng. Chế độ làm việc 48h/tuần. Trong tháng anh Tuân có 4 giờ làm thêm vào ngày thường. Tiền lương cho 4 giờ làm thêm của anh Tuân là:`, [`229.326 đồng`, `292.326 đồng`, `279.341 đồng`, `372.548 đồng`], 0, `Lương giờ = (2,65 × 3.000.000) / (26 × 8) = 38.221,15 đ. Làm thêm 4 giờ ngày thường (150%) = 38.221,15 × 4 × 1,5 = 229.326 đồng.`],
+      [188, `Công nhân Hòa làm công việc hưởng lương thời gian, có hệ số lương vị trí là 2,16. Tiền lương làm căn cứ tính lương vị trí của doanh nghiệp là 3.000.000 đồng/tháng. Trong tháng, công nhân Hòa có 2 ngày ngừng việc do máy hỏng. Chế độ làm việc của doanh nghiệp là 48h/tuần; ngừng việc thỏa thuận hưởng 75% lương. Tiền lương cho 2 ngày ngừng việc của công nhân Hòa là:`, [`373.864 đồng`, `337.864 đồng`, `373.846 đồng`, `337.846 đồng`], 2, `Lương 2 ngày ngừng việc = (2,16 × 3.000.000 / 26) × 2 × 0,75 = 249.230,77 × 1,5 = 373.846 đồng.`],
+      [189, `Chị Nga làm công việc hưởng lương theo thời gian, có hệ số lương vị trí công việc là 3,01. Tiền lương làm căn cứ tính lương vị trí của doanh nghiệp là 3.500.000 đồng/tháng. Trong tháng chị Nga có 22 ngày làm việc thực tế. Doanh nghiệp áp dụng chế độ làm việc 48h/tuần. Tiền lương thời gian của chị Nga là:`, [`8.915.276 đồng`, `8.914.231 đồng`, `8.915.166 đồng`, `8.914.234 đồng`], 1, `Lương thời gian = (3,01 × 3.500.000 / 26) × 22 = 405.192,31 × 22 = 8.914.231 đồng.`],
+      [190, `Công nhân Liên làm công việc hưởng lương thời gian, có hệ số lương vị trí công việc là 2,95. Tiền lương làm căn cứ tính lương vị trí doanh nghiệp là 3.000.000 đồng/tháng. Chế độ làm việc 48h/tuần. Trong tháng công nhân viên có 3 ngày nghỉ phép năm. Tiền lương nghỉ phép của công nhân Liên là:`, [`1.021.513 đồng`, `1.021.153 đồng`, `1.021.531 đồng`, `1.21.315 đồng`], 1, `Lương 3 ngày phép = (2,95 × 3.000.000 / 26) × 3 = 1.021.153 đồng.`],
+      [191, `Anh Hùng là công nhân được giao công việc hưởng lương thời gian, có mức lương vị trí là 6.386.000 đồng/tháng. Chế độ làm việc 26 ngày/tháng. Làm đêm được hưởng 130% tiền lương thời gian ban ngày. Trong tháng anh Hồng có 6 giờ làm việc vào ban đêm. Tiền lương cho 6 giờ làm việc của anh Hồng là:`, [`249.054 đồng`, `249.504 đồng`, `239.457 đồng`, `239.475 đồng`], 3, `Lương giờ = 6.386.000 / (26 × 8) = 30.701,92 đ. Lương 6 giờ đêm (130%) = 30.701,92 × 6 × 1,3 = 239.475 đồng.`],
+      [192, `Công nhân Hoa làm công việc hưởng lương thời gian, có hệ số lương vị trí là 1,96. Tiền lương làm căn cứ tính lương vị trí của doanh nghiệp là 3.200.000 đồng/tháng. Chế độ làm việc 26 ngày/tháng. Trong tháng, công nhân Hoa có 2 ngày làm thêm vào ngày thường. Tiền lương cho 2 ngày làm thêm của công nhân Hoa là:`, [`732.692 đồng`, `732.962 đồng`, `723.692 đồng`, `723.962 đồng`], 2, `Lương ngày = (1,96 × 3.200.000) / 26 = 241.230,77 đ. 2 ngày làm thêm ngày thường (150%) = 241.230,77 × 2 × 1,5 = 723.692 đồng.`],
+      [193, `Tổng hợp bảng chấm công trong tháng, Hà có 23 ngày làm công việc hưởng lương thời gian với hệ số lương vị trí là 3,15. Tiền lương làm căn cứ tính lương vị trí là 3.500.000 đồng/tháng. Chế độ làm việc 26 ngày/tháng. Tiền lương thời gian của Hà là:`, [`9.430.000 đồng`, `9.413.614 đồng`, `9.752.885 đồng`, `9.413.885 đồng`], 2, `Lương thời gian = (3,15 × 3.500.000 / 26) × 23 = 424.038,46 × 23 = 9.752.885 đồng.`],
+      [194, `Chị Cúc được giao làm công việc hưởng lương thời gian với mức lương theo vị trí công việc là 7.800.000 đồng/tháng. Doanh nghiệp áp dụng chế độ làm việc 48h/tuần. Trong tháng chị Cúc có 2 ngày đi học kinh nghiệm sản xuất. Tiền lương 2 ngày đi học của chị Cúc là:`, [`600.000 đồng`, `650.000 đồng`, `662.691 đồng`, `762.691 đồng`], 0, `Lương 2 ngày = (7.800.000 / 26) × 2 = 300.000 × 2 = 600.000 đồng.`],
+      [195, `Tổng hợp bảng chấm công trong tháng, anh Quân làm công việc hưởng lương thời gian 5 ngày. Mức lương thỏa thuận để tính lương thời gian là 8.200.000 đồng/tháng. Doanh nghiệp áp dụng chế độ làm việc 25 ngày công/tháng. Tiền lương thời gian của anh Quân là:`, [`1.446.923 đồng`, `1.420.813 đồng`, `1.640.000 đồng`, `1.256.387 đồng`], 2, `Lương thời gian = (8.200.000 / 25) × 5 = 328.000 × 5 = 1.640.000 đồng.`],
+      [196, `Thúc đẩy hoàn thiện mối quan hệ lao động xã hội là:`, [`Chức năng thước đo giá trị sức lao động`, `Chức năng xã hội`, `Chức năng bảo hiểm tích lũy`, `Chức năng kích thích`], 1, `Xây dựng quan hệ lao động hài hòa, tiến bộ là biểu hiện của chức năng xã hội.`],
+      [197, `Nhận định nào sau đây là đúng:`, [`Tiền lương danh nghĩa càng cao thể hiện mức sống của người lao động càng được cải thiện`, `Tiền lương thực tế càng cao mức sống của người lao động càng được cải thiện`, `Tiền lương thực tế góp phần tăng thu nhập cho người lao động`, `Cả A và C`], 1, `Chỉ tiền lương thực tế (sức mua) mới phản ánh chính xác mức sống của người lao động được cải thiện.`],
+      [198, `Để tăng tiền lương danh nghĩa Nhà nước cần:`, [`Kiểm soát, chống hàng giả, hàng lậu`, `Tăng cường đào tạo nâng cao trình độ người lao động`, `Có chính sách tỷ giá hợp lý`, `Các phương án trên đều sai`], 1, `Đào tạo nâng cao chất lượng lao động làm tăng năng suất và tiền lương danh nghĩa; A và C là giải pháp bình ổn giá tăng lương thực tế.`],
+      [199, `Doanh nghiệp tạo động lực cho người lao động nhằm:`, [`Tăng tiền lương danh nghĩa`, `Bình ổn giá cả`, `Tăng lương thực tế`, `Tất cả phương án trên đều sai`], 0, `Tạo động lực nâng cao năng suất lao động giúp doanh nghiệp tăng doanh thu, nguồn trả lương và tăng tiền lương danh nghĩa.`],
+      [200, `Trong khu vực công, nếu người lao động được hưởng phụ cấp lưu động thì thôi hưởng chế độ công tác phí vì:`, [`Phụ cấp lưu động và chế độ công tác phí cùng bản chất`, `Phụ cấp lưu động và chế độ công tác phí đều được tính trong lương cơ bản`, `Phụ cấp lưu động đã được tính trên mức lương hiện hưởng`, `Chế độ công tác phí đã được tính trong lương tối thiểu`], 0, `Cả hai khoản đều nhằm bù đắp chi phí phát sinh khi phải thường xuyên di chuyển làm việc lưu động.`],
+      [201, `Làm thêm vào ngày thường được trả:`, [`Ít nhất bằng 150% theo đơn giá tiền lương hoặc tiền lương thực tế trả theo công việc đang làm`, `Ít nhất bằng 200% theo đơn giá tiền lương hoặc tiền lương thực tế trả theo công việc đang làm`, `Cao nhất bằng 150% theo đơn giá tiền lương hoặc tiền lương thực trả theo công việc đang làm`, `Cả B và C`], 0, `Điều 98 BLLĐ quy định làm thêm ngày thường hưởng ít nhất bằng 150%.`],
+      [202, `Yêu cầu của nguyên tắc trả lương theo số lượng và chất lượng:`, [`Làm theo năng lực, hưởng theo nhu cầu`, `Trả lương phải có sự phân biệt giới tính`, `Kết quả lao động tốt thì hưởng lương cao và ngược lại`, `Trả lương phải có sự phân biệt theo dân tộc`], 2, `Nguyên tắc phân phối theo lao động đòi hỏi trả lương tương xứng với số lượng và chất lượng kết quả lao động.`],
+      [203, `Biện pháp làm tăng tiền lương danh nghĩa:`, [`Kiềm chế lạm phát, giữ giá đồng tiền`, `Tăng cường thanh kiểm tra các quy định của pháp luật về giá cả hàng hóa dịch vụ`, `Tổ chức lao động khoa học, phân công bố trí lao động hợp lý`, `Kiểm soát thị trường, chống hàng giả, hàng lậu`], 2, `Tổ chức lao động khoa học giúp tăng năng suất và tiền lương danh nghĩa; các phương án còn lại để bình ổn giá.`],
+      [204, `Biện pháp bình ổn giá nhằm tăng tiền lương thực tế không bao gồm:`, [`Tăng năng suất lao động, hạ giá thành sản phẩm`, `Kiểm soát lạm phát, giữ giá đồng tiền`, `Huy động nguồn vốn đầu tư nước ngoài`, `Quản lý chặt việc niêm yết giá và bán theo giá niêm yết`], 2, `Huy động vốn FDI tạo việc làm và tăng lương danh nghĩa, không phải biện pháp bình ổn giá.`],
+      [205, `Khẳng định nào sau đây là đúng:`, [`Năng suất lao động là một trong những cơ sở để trả lương cho người lao động`, `Tiền lương và năng suất lao động không có mối quan hệ với nhau`, `Tiền lương không ảnh hưởng đến năng suất lao động nhưng năng suất lao động có ảnh hưởng đến tiền lương`, `Tiền lương ảnh hưởng đến năng suất lao động nhưng năng suất lao động không ảnh hưởng đến tiền lương`], 0, `Tiền lương và năng suất lao động tác động qua lại lẫn nhau; năng suất là cơ sở trả lương.`],
+      [206, `Để trả lương theo nguyên tắc thị trường, …… cần phải ban hành khuôn khổ pháp lý và kiểm tra giám sát việc thực hiện chính sách tiền lương:`, [`Doanh nghiệp`, `Nhà nước`, `Công đoàn`, `Người sử dụng lao động`], 1, `Nhà nước giữ vai trò quản lý vĩ mô, ban hành pháp luật lao động và thanh kiểm tra thực hiện.`],
+      [207, `Đặc điểm của thị trường lao động song phương là:`, [`Cả người lao động và người sử dụng lao động đều có sự liên kết`, `Người lao động liên kết với nhau còn người sử dụng lao động hoàn toàn độc lập`, `Người sử dụng lao động liên kết với nhau còn người lao động hoàn toàn độc lập`, `Cả người lao động và người sử dụng lao động đều hoàn toàn độc lập`], 0, `Trên thị trường song phương, cả hai phía (NLĐ qua Công đoàn và NSDLĐ qua Hiệp hội) đều liên kết.`],
+      [208, `Quan hệ tiền lương phản ánh về:`, [`Khoảng cách giàu nghèo trong xã hội`, `Khoảng cách về tiền lương`, `Khoảng cách về mức độ phức tạp công việc`, `Bội số tiền lương`], 1, `Quan hệ tiền lương phản ánh khoảng cách và tỷ lệ chênh lệch về tiền lương giữa các vị trí/bậc lương.`],
+      [209, `Tiền lương tối thiểu vùng I năm 2021 do Nhà nước quy định là:`, [`4.180.000 đồng`, `4.420.000 đồng`, `3.980.000 đồng`, `4.020.000 đồng`], 1, `Theo Nghị định 90/2019/NĐ-CP (áp dụng cho năm 2020–2021), mức lương tối thiểu vùng I là 4.420.000 đồng/tháng.`],
+      [210, `Được tính ứng với công việc có điều kiện lao động bình thường là đặc trưng của:`, [`Phụ cấp lương`, `Tiền lương tối thiểu`, `Tiền lương danh nghĩa`, `Tiền lương thực tế`], 1, `Tiền lương tối thiểu được xác định cho công việc giản đơn nhất trong điều kiện lao động bình thường.`],
+      [211, `Vai trò của tiền lương tối thiểu đối với sự phát triển kinh tế quốc gia là:`, [`Gia tăng sự cạnh tranh nhân lực trên thị trường lao động`, `Bảo đảm ổn định quy mô nguồn nhân lực`, `Bảo đảm sức mua cho các mức tiền lương khác trước sự gia tăng của giá cả và các yếu tố kinh tế khác`, `Kiểm soát giá cả trên thị trường`], 2, `Tiền lương tối thiểu bảo vệ sức mua và làm sàn điều chỉnh các mức tiền lương khác.`],
+      [212, `Trả lương cho người lao động vào những ngày nghỉ lễ, Tết:`, [`Hưởng nguyên lương`, `Không được hưởng lương`, `Được hưởng 50% lương thỏa thuận`, `Hưởng 200% lương`], 0, `Người lao động nghỉ lễ, Tết theo quy định được hưởng nguyên lương (100%).`],
+      [213, `Người lao động không được hưởng lương khi:`, [`Nghỉ lễ, Tết, phép`, `Làm đêm`, `Làm thêm`, `Nghỉ việc do lỗi của người lao động`], 3, `Theo Điều 99 BLLĐ, ngừng việc/nghỉ việc do lỗi của người lao động thì không được trả lương.`],
+      [214, `Người lao động được hưởng nguyên lương trong trường hợp:`, [`Nghỉ lễ, Tết, phép`, `Ngừng việc theo nguyên nhân khách quan`, `Nghỉ việc do lỗi của người lao động`, `Ngừng việc khi bị ảnh hưởng bởi người lao động khác`], 0, `Nghỉ lễ, Tết và nghỉ phép hàng năm được hưởng nguyên lương.`],
+      [215, `Phụ cấp đặc biệt được tính trả trực tiếp trên:`, [`Mức lương tối thiểu vùng`, `Mức lương tối thiểu ngành`, `Mức lương hiện hưởng bao gồm cả phụ cấp chức vụ lãnh đạo và phụ cấp thâm niên vượt khung (nếu có)`, `Mức lương cơ sở`], 2, `Phụ cấp đặc biệt (30%, 50%, 100%) tính trên mức lương hiện hưởng cộng phụ cấp chức vụ lãnh đạo và thâm niên vượt khung (nếu có).`],
+      [216, `Bù đắp hao phí cho người lao động, tăng thêm cho người lao động là vai trò của:`, [`Lương tối thiểu`, `Phụ cấp lương`, `Lương cơ bản`, `Lương cơ sở`], 1, `Phụ cấp lương bù đắp hao phí lao động tăng thêm do điều kiện khó khăn, độc hại, trách nhiệm chưa tính trong lương cơ bản.`],
+      [217, `Thu hút lao động đến làm việc vùng kinh tế mới là vai trò của:`, [`Lương tối thiểu`, `Phụ cấp lương`, `Lương cơ bản`, `Lương cơ sở`], 1, `Phụ cấp khu vực, phụ cấp thu hút góp phần điều tiết và thu hút lao động đến vùng khó khăn, vùng kinh tế mới.`],
+      [218, `Khuyến khích phát triển các ngành nghề hoặc các lĩnh vực ưu tiên là vai trò của:`, [`Lương tối thiểu`, `Phụ cấp lương`, `Lương cơ bản`, `Lương cơ sở`], 1, `Phụ cấp ưu đãi nghề, thâm niên nghề khuyến khích lao động gắn bó với ngành nghề ưu tiên.`],
+      [219, `Vai trò của phụ cấp lương không phải là:`, [`Bù đắp hao phí cho người lao động mà trong các mức lương chưa thể hiện đầy đủ như điều kiện lao động, mức độ phức tạp, tính trách nhiệm, điều kiện sinh hoạt khó khăn`, `Thu hút lao động đến làm việc vùng kinh tế mới`, `Khuyến khích phát triển các ngành nghề hoặc các lĩnh vực ưu tiên góp phần thực hiện tốt các mục tiêu an ninh quốc phòng, kinh tế-xã hội`, `Cơ sở để xác định tiền lương thực tế cho người lao động`], 3, `Phụ cấp lương không phải cơ sở xác định tiền lương thực tế.`],
+      [220, `Kết quả thực hiện công việc của người lao động là cơ sở để xác định:`, [`Khả năng tài chính của đơn vị`, `Phụ cấp`, `Lương cơ bản`, `Tiền lương thực tế`], 2, `Theo văn cảnh ngân hàng câu hỏi (tương ứng P3 hoặc phần lương cơ bản trả theo kết quả/hệ số), trong 4 đáp án này kết quả thực hiện công việc là cơ sở để điều chỉnh xếp mức lương (lương cơ bản/lương trả).`],
+      [221, `Đánh giá giá trị công việc là cơ sở xác định:`, [`Lương theo năng lực`, `Lương theo giá trị công việc`, `Lương theo kết quả thực hiện công việc`, `Lương tối thiểu vùng`], 1, `Đánh giá giá trị công việc (Job Evaluation) xác định lương theo vị trí/giá trị công việc (P1).`],
+      [222, `Khung năng lực của người lao động là cơ sở xác định:`, [`Lương theo năng lực`, `Lương theo giá trị công việc`, `Lương theo kết quả thực hiện công việc`, `Lương tối thiểu vùng`], 0, `Khung năng lực là cơ sở xác định lương theo năng lực (P2).`],
+      [223, `Kết quả thực hiện công việc là cơ sở xác định:`, [`Lương theo năng lực`, `Lương theo giá trị công việc`, `Lương theo kết quả thực hiện công việc`, `Lương tối thiểu vùng`], 2, `Đánh giá KPI/kết quả thực hiện công việc là cơ sở trả lương theo hiệu suất (P3).`],
+      [224, `Lương theo công việc là:`, [`Khả năng làm việc của lao động`, `Mức lương được xác định dựa trên giá trị công việc`, `Mức lương được xác định dựa trên đánh giá năng lực của người lao động`, `Mức lương được xác định dựa trên lương cơ sở`], 1, `Lương theo công việc được xác định dựa trên mức độ phức tạp và giá trị của công việc đó.`],
+      [225, `Lương cơ bản tuần không phải:`, [`Là số tiền được xác định trả cho một tuần làm việc của người lao động`, `Xác định dựa trên lương cơ bản giờ và số giờ làm việc tiêu chuẩn của tuần`, `Xác định bằng cách lấy lương cơ bản năm chia cho 52 tuần`, `Xác định bằng mức lương giờ nhân số tuần làm việc trong tháng`], 3, `Mức lương giờ nhân số tuần trong tháng không ra lương cơ bản tuần.`],
+      [226, `Tiền lương sản phẩm là:`, [`Một trong những khoản thu nhập của công nhân hưởng lương sản phẩm`, `Tiền lương thực tế của công nhân hưởng theo sản phẩm`, `Khoản phụ cấp của công nhân hưởng lương theo sản phẩm`, `Khoản tiền thưởng của công nhân hưởng theo sản phẩm`], 0, `Tiền lương sản phẩm là khoản thu nhập danh nghĩa chính của công nhân làm việc theo sản phẩm.`],
+      [227, `Lương cơ bản ngày:`, [`Xác định bằng cách lấy lương cơ bản giờ nhân với số giờ tiêu chuẩn trong một ngày`, `Số tiền được xác định trả cho một ngày làm việc của người lao động`, `Được xác định bằng cách lấy tiền lương tuần chia cho số giờ làm việc trong tuần`, `Tất cả các phương án đều đúng`], 0, `Lương cơ bản ngày = Lương cơ bản giờ × Số giờ làm việc tiêu chuẩn trong một ngày.`],
+      [228, `Lương cơ sở là:`, [`Mức lương do Chính phủ quy định đối với công chức, viên chức trong cơ quan nhà nước`, `Mức lương do Chính phủ quy định đối với cán bộ, công chức, viên chức trong cơ quan Nhà nước, đơn vị sự nghiệp công lập, lực lượng vũ trang dùng làm căn cứ để tính mức lương trong các bảng lương, mức phụ cấp và thực hiện các chế độ khác theo quy định`, `Mức lương trong các bảng lương, mức phụ cấp và thực hiện các chế độ khác theo quy định`, `Mức lương do Chính phủ quy định đối với công chức, lực lượng vũ trang trong cơ quan nhà nước`], 1, `Đây là định nghĩa đầy đủ về mức lương cơ sở theo Nghị định của Chính phủ áp dụng cho khu vực công.`],
+      [229, `Tiền lương được xác định thông qua sự thương lượng, mặc cả giữa các bên tham gia thị trường là một đặc điểm của:`, [`Thị trường lao động cạnh tranh hoàn hảo`, `Thị trường lao động độc quyền mua sức lao động`, `Thị trường lao động độc quyền bán sức lao động`, `Thị trường lao động song phương`], 3, `Trên thị trường lao động song phương, tiền lương được hình thành qua thương lượng giữa đại diện NLĐ và NSDLĐ.`],
+      [230, `Nhận định nào sau đây là đúng:`, [`Tiền lương danh nghĩa càng cao thể hiện mức sống của người lao động càng được cải thiện`, `Tiền lương thực tế càng cao mức sống của người lao động càng được cải thiện`, `Tiền lương thực tế góp phần tăng thu nhập cho người lao động`, `Cả A và C`], 1, `Tiền lương thực tế phản ánh trực tiếp sức mua hàng hóa, dịch vụ nên càng cao thì mức sống càng cải thiện.`],
+      [231, `Tiền lương tối thiểu là:`, [`Tiền lương thực tế`, `Toàn bộ thu nhập`, `Khoản tiền thưởng`, `Tiền lương danh nghĩa`], 3, `Tiền lương tối thiểu được quy định bằng tiền nên thuộc phạm trù tiền lương danh nghĩa.`],
+      [232, `Công việc A có hệ số lương vị trí là 1,85 với mức sản lượng 15 sản phẩm/ca. Tiền lương làm căn cứ tính lương vị trí của doanh nghiệp là 4.420.000 đồng/tháng. Doanh nghiệp áp dụng chế độ làm việc 25 ngày/tháng. Đơn giá sản phẩm của công việc A là:`, [`20.805,8333 đồng/sản phẩm`, `20.774,4625 đồng/sản phẩm`, `21.805,3333 đồng/sản phẩm`, `21.652,3801 đồng/sản phẩm`], 2, `Đơn giá = (1,85 × 4.420.000) / (25 × 15) = 8.177.000 / 375 = 21.805,3333 đ/sp.`],
+      [234, `Anh Hùng là công nhân hưởng lương sản phẩm, có hệ số lương vị trí công việc là 3,46 với mức sản lượng là 12 sản phẩm/ca. Sản lượng thực tế nghiệm thu là 280 sản phẩm. Tiền lương làm căn cứ tính vị trí của doanh nghiệp là 3.000.000 đồng/tháng. Doanh nghiệp áp dụng chế độ làm việc 26 ngày/tháng. Tiền lương sản phẩm của anh Hùng là:`, [`9.315.409 đồng`, `9.315.384 đồng`, `524.766 đồng`, `534.676 đồng`], 1, `Đơn giá = (3,46 × 3.000.000) / (26 × 12) = 33.269,23077 đ/sp. Lương SP = 33.269,23077 × 280 = 9.315.384 đồng.`],
+      [235, `Anh Tuấn là công nhân hưởng lương sản phẩm, có hệ số lương vị trí công việc là 2,18 với mức thời gian 24 phút/sản phẩm. Sản lượng thực tế nghiệm thu là 550 sản phẩm. Tiền lương làm căn cứ tính lương vị trí của doanh nghiệp là 3.000.000 đồng/tháng. Doanh nghiệp áp dụng chế độ làm việc 26 ngày/tháng. Tiền lương sản phẩm của anh Tuấn là:`, [`6.917.307 đồng`, `6.917.370 đồng`, `6.917.730 đồng`, `6.971.370 đồng`], 0, `Đơn giá = (2,18 × 3.000.000) / (26 × 480) × 24 = 12.576,923 đ/sp. Lương SP = 12.576,923 × 550 = 6.917.307 đồng.`],
+      [236, `Chị Nga làm công việc hưởng lương sản phẩm, có đơn giá là 11.969,2307 đồng/sản phẩm với mức sản lượng 25 sản phẩm/ca. Trong tháng, chị Nga có 20 ngày công làm lương sản phẩm và vượt mức giao 12%. Doanh nghiệp áp dụng chế độ làm việc 26 ngày/tháng. Tiền lương sản phẩm chị Nga làm là:`, [`6.802.769 đồng`, `6.202.769 đồng`, `6.702.769 đồng`, `6.102.769 đồng`], 2, `Lương SP = 11.969,2307 × 20 × 25 × 1,12 = 6.702.769 đồng.`],
+      [237, `Công nhân A làm công việc hưởng lương thời gian, có hệ số lương vị trí là 2,07. Tiền lương làm căn cứ tính vị trí của doanh nghiệp là 3.000.000 đồng/tháng. Chế độ làm việc 44h/tuần. Trong tháng công nhân A có 2 ngày làm thêm vào ngày thường. Tiền lương 2 ngày làm thêm của công nhân A là:`, [`776.250 đồng`, `715.538 đồng`, `993.600 đồng`, `955.384 đồng`], 0, `44h/tuần = 24 ngày. Lương ngày = (2,07 × 3.000.000) / 24 = 258.750 đ. 2 ngày làm thêm ngày thường (150%) = 258.750 × 2 × 1,5 = 776.250 đồng.`],
+      [238, `Công nhân Xuân làm công việc hưởng lương thời gian, có hệ số lương vị trí là 2,3. Tiền lương làm căn cứ tính lương vị trí của doanh nghiệp là 3.000.000 đồng/tháng. Chế độ làm việc 26 ngày/tháng. Trong tháng anh Xuân có 6 giờ làm thêm vào ngày chủ nhật. Tiền lương cho 6 giờ làm thêm của công nhân Xuân là:`, [`398.067 đồng`, `398.076 đồng`, `389.067 đồng`, `389.076 đồng`], 1, `Lương giờ = (2,3 × 3.000.000) / (26 × 8) = 33.173,077 đ. 6 giờ chủ nhật (200%) = 33.173,077 × 6 × 2 = 398.076 đồng.`],
+      [239, `Công nhân A làm công việc hưởng lương thời gian, có mức lương vị trí công việc là 7.500.000 đồng/tháng. Chế độ làm việc 44h/tuần. Trong tháng, công nhân A có 7 giờ làm việc vào ban đêm, hưởng tỷ lệ làm đêm 30%. Tiền lương cho 7 giờ làm đêm của công nhân A là:`, [`355.468 đồng`, `328.125 đồng`, `341.250 đồng`, `262.500 đồng`], 0, `44h/tuần = 24 ngày (192 giờ). Lương giờ = 7.500.000 / 192 = 39.062,5 đ. Lương 7 giờ đêm (130%) = 39.062,5 × 7 × 1,3 = 355.468 đồng.`],
+      [240, `Công nhân Phương làm công việc hưởng lương thời gian, có hệ số lương vị trí công việc là 3,12. Tiền lương làm căn cứ tính lương vị trí của doanh nghiệp là 3.150.000 đồng/tháng. Chế độ làm việc 48h/tuần. Trong tháng công nhân Phương được nghỉ lễ 2 ngày. Tiền lương nghỉ lễ của công nhân Phương là:`, [`756.000 đồng`, `856.000 đồng`, `956.000 đồng`, `656.000 đồng`], 0, `Lương 2 ngày nghỉ lễ = (3,12 × 3.150.000 / 26) × 2 = 756.000 đồng.`],
+      [241, `Công nhân Lâm làm công việc hưởng lương thời gian, có hệ số lương vị trí công việc là 2,35. Tiền lương làm căn cứ tính lương vị trí của doanh nghiệp là 3.000.000 đồng/tháng. Chế độ làm việc 48h/tuần. Trong tháng, công nhân Lâm có 2 ngày nghỉ đi luyện tập quân sự. Tiền lương nghỉ luyện tập quân sự của công nhân Lâm là:`, [`0 đồng`, `542.370 đồng`, `542.307 đồng`, `543.730 đồng`], 2, `Lương 2 ngày luyện tập quân sự = (2,35 × 3.000.000 / 26) × 2 = 542.307 đồng.`],
+      [242, `Công nhân Vân làm công việc hưởng lương thời gian, có hệ số lương vị trí là 2,96. Tiền lương làm căn cứ tính lương vị trí của doanh nghiệp là 2.500.000 đồng/tháng. Chế độ làm việc 48h/tuần. Trong tháng, công nhân Vân có 1,5 ngày làm thêm vào ngày lễ. Tiền lương cho 1,5 ngày làm thêm của công nhân Vân là:`, [`1.280.769 đồng`, `1.280.796 đồng`, `1.707.629 đồng`, `1.707.692 đồng`], 0, `Lương ngày = (2,96 × 2.500.000) / 26 = 284.615,38 đ. Tiền làm thêm ngày lễ (300%) = 284.615,38 × 1,5 × 3 = 1.280.769 đồng.`],
+      [243, `Công nhân A làm công việc hưởng lương thời gian, có hệ số lương vị trí công việc là 2,36. Tiền lương làm căn cứ tính lương vị trí của doanh nghiệp là 3.000.000 đồng/tháng. Chế độ làm việc 48h/tuần. Tiền lương 1 ngày làm việc của anh A là:`, [`272.308 đồng`, `271.186 đồng`, `345.882 đồng`, `365.882 đồng`], 0, `Lương 1 ngày = (2,36 × 3.000.000) / 26 = 7.080.000 / 26 = 272.308 đồng.`],
+      [244, `Công nhân Liên làm công việc hưởng lương sản phẩm, có mức lương theo vị trí công việc là 7.850.000 đồng/tháng với mức thời gian 15 phút/sản phẩm. Trong tháng, công nhân Liên có 25 ngày công làm lương sản phẩm và vượt mức giao là 11%. Doanh nghiệp áp dụng chế độ làm việc 26 ngày/tháng. Tiền lương sản phẩm của công nhân Liên là:`, [`8.528.846 đồng`, `8.522.986 đồng`, `8.952.889 đồng`, `8.378.365 đồng`], 3, `Mức SL = 480 / 15 = 32 sp/ca. Đơn giá = 7.850.000 / (26 × 32) = 9.435,09615 đ/sp. Lương SP = 9.435,09615 × 25 × 32 × 1,11 = 8.378.365 đồng.`],
+      [245, `Công nhân B làm công việc hưởng lương thời gian, có hệ số lương vị trí công việc là 2,95. Tiền lương làm căn cứ tính lương vị trí của doanh nghiệp là 3.100.000 đồng/tháng. Chế độ làm việc 48h/tuần. Trong tháng, công nhân B có 24 ngày làm việc thực tế và 1 ngày làm thêm vào chủ nhật. Tiền lương thời gian và tiền lương làm thêm của công nhân B là:`, [`8.441.538 đồng và 703.462 đồng`, `8.110.385 đồng và 621.735 đồng`, `8.021.532 đồng và 638.984 đồng`, `8.441.538 đồng và 738.489 đồng`], 0, `Lương ngày = (2,95 × 3.100.000) / 26 = 351.730,77 đ. 24 ngày = 8.441.538 đ; 1 ngày chủ nhật (200%) = 703.462 đồng.`],
+      [246, `Lương cơ bản ngày:`, [`Xác định bằng lương cơ bản giờ nhân với số giờ tiêu chuẩn trong ngày`, `Là số tiền được xác định trả cho một tuần làm việc của người lao động`, `Xác định bằng cách lấy lương cơ bản năm chia cho 52 tuần`, `Xác định bằng mức lương giờ nhân số tuần làm việc trong tháng`], 0, `Lương cơ bản ngày = Lương cơ bản giờ × Số giờ làm việc tiêu chuẩn trong ngày.`],
+      [247, `Đâu là vai trò của tiền lương cơ bản:`, [`Là phần thu nhập chính, chiếm phần lớn trong tổng thu nhập`, `Là cơ sở để xếp lương và tính trả lương cho NLĐ sau khi họ đã thực hiện công việc`, `Bù đắp hao phí lao động`, `Cả A và B đều đúng`], 3, `Lương cơ bản vừa chiếm phần lớn thu nhập, vừa là cơ sở xếp bậc và tính trả lương.`],
+      [248, `Khi ILDN tăng:`, [`ILTT giảm`, `ILTT tăng`, `ILTT ổn định`, `IG tăng`], 1, `Vì ILTT = ILDN / IG, trong điều kiện giá cả (IG) không đổi, khi chỉ số tiền lương danh nghĩa (ILDN) tăng thì ILTT tăng.`],
+      [249, `Biện pháp nhằm bình ổn và giảm giá cả:`, [`Giữ giá đồng tiền`, `Phát triển mạnh nền sản xuất hàng hóa`, `Tăng quản lý thị trường, chống tự ý nâng giá`, `Cả A và C đều đúng`], 3, `Kiềm chế lạm phát giữ giá đồng tiền và quản lý thị trường chống đầu cơ nâng giá là các biện pháp bình ổn giá trực tiếp.`],
+      [250, `Đâu không phải là yêu cầu của trả lương:`, [`Phải đảm bảo tái sản xuất sức lao động`, `Đảm bảo không ngừng nâng cao đời sống vật chất tinh thần`, `Phải tính đến các quy định pháp luật lao động`, `Trả lương theo giới tính`], 3, `Trả lương theo giới tính vi phạm nguyên tắc bình đẳng và quy định pháp luật lao động.`],
+      [251, `Điều chỉnh tăng tiền lương tối thiểu sẽ làm:`, [`Tăng tiền lương danh nghĩa`, `Giảm tiền lương danh nghĩa`, `Không ảnh hưởng gì đến giá cả`, `Giảm tiền lương thực tế`], 0, `Tăng mức lương tối thiểu làm tăng tiền lương danh nghĩa của người lao động.`],
+      [252, `Tiền lương tối thiểu được tính tương ứng với vùng:`, [`Có mức giá cả thấp nhất`, `Có mức giá cả trung bình`, `Có mức giá cả cao nhất`, `Cả A, B, C đều đúng`], 0, `Theo đặc trưng kinh tế tiền lương, tiền lương tối thiểu được tính ứng với vùng có mức giá cả tư liệu sinh hoạt thấp nhất.`],
+      [253, `Hình thức trả lương sản phẩm được áp dụng:`, [`Đối với công việc hưởng lương thời gian`, `Đối với công việc hưởng lương sản phẩm`, `Đối với công việc có thể định mức lao động được`, `Cả B, C đều đúng`], 3, `Lương sản phẩm áp dụng cho công việc định mức được và phù hợp trả theo sản phẩm.`],
+      [254, `Khôi phục và tăng thêm sức lao động mà người lao động đã hao phí thể hiện chức năng nào của tiền lương:`, [`Chức năng kích thích`, `Chức năng tái sản xuất sức lao động`, `Chức năng thước đo giá trị sức lao động`, `Chức năng xã hội`], 1, `Bù đắp và khôi phục sức lao động đã tiêu hao là chức năng tái sản xuất sức lao động.`],
+      [255, `Làm thay đổi thái độ, động cơ và tinh thần làm việc của người lao động thể hiện chức năng nào của tiền lương:`, [`Chức năng tái sản xuất sức lao động`, `Chức năng bảo hiểm tích lũy`, `Chức năng kích thích`, `Chức năng xã hội`], 2, `Thay đổi thái độ, tạo động lực làm việc là chức năng kích thích của tiền lương.`],
+      [256, `Tiền lương có mấy chức năng?`, [`4`, `3`, `5`, `6`], 2, `Tiền lương có 5 chức năng: Thước đo giá trị sức lao động, Tái sản xuất sức lao động, Kích thích, Bảo hiểm tích lũy, và Chức năng xã hội.`],
+      [257, `Phụ cấp đặc biệt được tính trả trực tiếp trên:`, [`Mức lương tối thiểu`, `Mức lương hiện hưởng`, `Mức lương thực tế`, `Mức thưởng`], 1, `Phụ cấp đặc biệt được tính theo % trên mức lương hiện hưởng (cộng phụ cấp chức vụ lãnh đạo và thâm niên vượt khung nếu có).`],
+      [258, `Phụ cấp thâm niên vượt khung được tính trả trực tiếp trên:`, [`Mức lương tối thiểu`, `Mức lương hiện hưởng`, `Mức lương bậc cuối cùng hiện hưởng`, `Cả B và C đều đúng`], 2, `Phụ cấp thâm niên vượt khung chỉ áp dụng khi đã xếp bậc lương cuối cùng trong ngạch/chức danh và tính trên mức lương bậc cuối cùng đó.`],
+      [259, `Nghỉ lễ, Tết được hưởng nguyên lương kể cả phụ cấp:`, [`Độc hại, nguy hiểm`, `Khu vực`, `Lưu động`, `Tất cả các đáp án trên đều đúng`], 3, `Theo quy định, ngày nghỉ lễ Tết người lao động hưởng nguyên lương kèm các khoản phụ cấp (nếu có).`],
+      [`260a`, `Trong khu vực hành chính sự nghiệp, phụ cấp kiêm nhiệm chức danh lãnh đạo chỉ được hưởng:`, [`1 mức`, `Tất cả các mức`, `Mức cao nhất`, `Tất cả các đáp án trên đều đúng`], 0, `Theo Thông tư 78/2005/TT-BNV, người kiêm nhiệm nhiều chức danh lãnh đạo chỉ được hưởng 1 mức phụ cấp kiêm nhiệm bằng 10% mức lương hiện hưởng + phụ cấp chức vụ lãnh đạo + thâm niên vượt khung (nếu có).`],
+      [`260b`, `Người lao động làm việc ở khu vực có phụ cấp thu hút thì được hưởng phụ cấp thu hút:`, [`Từ 3 đến 5 năm đầu khi mới đến công tác tại nơi có phụ cấp thu hút`, `Cả ngày làm việc`, `Không được tính`, `Cả 2 đáp án A & B đều đúng`], 0, `Theo Nghị định 204/2004/NĐ-CP và TT 05/2005/TT-BNV, phụ cấp thu hút hưởng từ 3 đến 5 năm đầu kể từ ngày đến nhận công tác.`],
+      [261, `Trả lương theo sản phẩm là hình thức trả lương áp dụng cho:`, [`Mọi công nhân trực tiếp sản xuất`, `Áp dụng cho công nhân sản xuất trực tiếp, có thể định mức lao động được và tính chất công việc không ảnh hưởng đến chất lượng sản phẩm`, `Lao động hưởng lương thời gian`, `Lao động phục vụ`], 1, `Trả lương sản phẩm chỉ phù hợp với công việc định mức được và kiểm soát được chất lượng sản phẩm.`],
+      [262, `Làm thêm để hoàn thành mức giao được trả lương:`, [`Làm thêm giờ`, `Không được trả lương làm thêm`, `Trả như làm bình thường`, `Tất cả các đáp án trên đều đúng`], 1, `Nếu làm thêm ngoài giờ do chưa hoàn thành định mức giao (lỗi chủ quan), phần đó không được tính trả lương làm thêm giờ.`],
+      [263, `Người lao động làm ra sản phẩm xấu thì được hưởng lương với đơn giá:`, [`Cao hơn đơn giá cố định`, `Bằng đơn giá cố định`, `Tùy theo từng trường hợp`, `Tất cả các đáp án trên đều đúng`], 2, `Tùy mức độ lỗi (do NLĐ hay khách quan, sửa được hay hỏng hẳn) mà không trả, trả một phần hoặc trả theo quy chế doanh nghiệp.`],
+      [264, `Mọi hình thức và chế độ trả lương hiện tại đều là:`, [`Trả lương danh nghĩa`, `Trả lương thực tế`, `Phụ cấp lương`, `Trả thưởng`], 0, `Các hình thức trả lương (thời gian, sản phẩm) đều chi trả bằng tiền nên là trả lương danh nghĩa.`],
+      [265, `Tiền lương là một trong những khoản …… của người lao động để đáp ứng cuộc sống của họ và gia đình ở một thời điểm kinh tế xã hội nhất định, phù hợp với quy định của pháp luật:`, [`Chi phí`, `Đầu tư`, `Thu nhập`, `Lợi nhuận`], 2, `Đối với người lao động, tiền lương là khoản thu nhập chủ yếu (còn với doanh nghiệp là chi phí).`],
+      [266, `Đơn giá sản phẩm là:`, [`Chi phí tiền lương cho tất cả các sản phẩm mà người lao động làm ra`, `Chi phí tiền lương trên một đơn vị sản phẩm hoặc một chi tiết công việc`, `Chi phí tiền lương trên một đơn vị thời gian`, `Chi phí tiền lương trên tổng sản lượng`], 1, `Đơn giá sản phẩm là chi phí tiền lương quy định trả cho một đơn vị sản phẩm hoặc chi tiết công việc hoàn thành đạt chuẩn.`],
+      [267, `Phụ cấp độc hại nguy hiểm được tính trả trực tiếp dựa trên:`, [`Mức lương tối thiểu ngành`, `Mức lương cơ sở`, `Mức lương hiện hưởng`, `Mức lương vị trí`], 1, `Trong khu vực công, phụ cấp độc hại nguy hiểm = Hệ số phụ cấp × Mức lương cơ sở.`],
+      [268, `Phụ cấp độc hại, nguy hiểm được tính trả trực tiếp dựa trên:`, [`Tỷ lệ % hưởng phụ cấp độc hại, nguy hiểm`, `Ngày làm việc thực tế tiếp xúc yếu tố độc hại, nguy hiểm`, `Mức lương tối thiểu vùng`, `Mức lương hiện hưởng`], 1, `Phụ cấp độc hại nguy hiểm chỉ tính trả cho những ngày thực tế làm việc có tiếp xúc với yếu tố độc hại, nguy hiểm.`],
+      [269, `Căn cứ để tính phụ cấp độc hại, nguy hiểm không bao gồm:`, [`Mức lương cơ sở`, `Ngày làm việc thực tế tiếp xúc yếu tố độc hại, nguy hiểm`, `Mức độ độc hại, nguy hiểm của công việc đảm nhận`, `Mức lương hiện hưởng`], 3, `Phụ cấp độc hại nguy hiểm tính theo mức lương cơ sở (không tính theo mức lương hiện hưởng).`],
+      [270, `Căn cứ để tính phụ cấp độc hại, nguy hiểm là:`, [`Phụ cấp chức vụ lãnh đạo`, `Thâm niên công tác`, `Mức độ độc hại, nguy hiểm của công việc đảm nhận`, `Phụ cấp thâm niên vượt khung`], 2, `Hệ số phụ cấp (0,1 – 0,4) được xác định theo mức độ độc hại, nguy hiểm của công việc.`],
+      [271, `Phụ cấp độc hại, nguy hiểm được tính trả:`, [`Theo môi trường làm việc`, `Theo nơi đăng ký hộ khẩu thường trú`, `Theo nơi nhận trợ cấp hàng tháng`, `Tất cả đều đúng`], 0, `Phụ cấp độc hại, nguy hiểm gắn với điều kiện, môi trường làm việc thực tế.`],
+      [272, `Phụ cấp thu hút được tính trả:`, [`Theo nơi làm việc`, `Theo nơi đăng ký hộ khẩu thường trú`, `Theo nơi nhận trợ cấp hàng tháng`, `Tất cả đều đúng`], 0, `Phụ cấp thu hút áp dụng theo địa bàn/nơi làm việc có điều kiện kinh tế – xã hội đặc biệt khó khăn.`],
+      [273, `Phụ cấp thu hút không áp dụng cho đối tượng:`, [`Sỹ quan, quân nhân chuyên nghiệp`, `Cán bộ, công chức`, `Cán bộ chuyên trách ở xã, phường`, `Tất cả người dân sống ở địa bàn có phụ cấp thu hút`], 3, `Phụ cấp thu hút chỉ trả cho cán bộ, công chức, viên chức, lực lượng vũ trang đến công tác, không áp dụng cho toàn bộ người dân.`],
+      [274, `Phụ cấp thu hút không áp dụng cho đối tượng:`, [`Sỹ quan, quân nhân chuyên nghiệp`, `Viên chức nhà nước`, `NLĐ làm việc trong các doanh nghiệp`, `Công chức xã, phường`], 2, `Chế độ phụ cấp thu hút theo Nghị định 204 là chế độ của khu vực công, không bắt buộc với NLĐ trong doanh nghiệp.`],
+      [275, `Phụ cấp lưu động được tính trả trực tiếp dựa trên:`, [`Mức lương tối thiểu ngành`, `Mức lương cơ sở`, `Mức lương hiện hưởng`, `Mức lương vị trí`], 1, `Theo TT 06/2005/TT-BNV, phụ cấp lưu động = Hệ số (0,2; 0,4; 0,6) × Mức lương cơ sở.`],
+      [276, `Phụ cấp lưu động được tính trả trực tiếp dựa trên:`, [`Tỷ lệ % phụ cấp lưu động được hưởng`, `Ngày làm việc thực tế lưu động`, `Hệ số lương hiện hưởng`, `Mức lương hiện hưởng`], 1, `Phụ cấp lưu động tính trả theo số ngày thực tế làm việc lưu động trong tháng.`],
+      [277, `Cấp bậc công nhân phản ánh:`, [`Mức độ phức tạp của công việc`, `Trình độ lành nghề của công nhân`, `Tinh thần trách nhiệm trong công việc`, `Điều kiện và môi trường làm việc`], 1, `Cấp bậc công nhân phản ánh trình độ tay nghề, mức độ thành thạo chuyên môn kỹ thuật của người công nhân.`],
+      [278, `Đặc trưng của tiền lương tối thiểu không phải là:`, [`Ứng với cường độ lao động đơn giản nhất, chưa qua đào tạo`, `Ứng với điều kiện và môi trường làm việc bình thường`, `Ứng với nhu cầu tiêu dùng ở mức tối thiểu`, `Ứng với các giá cả tư liệu sinh hoạt ở vùng có mức giá thấp nhất`], 0, `Theo giáo trình: tiền lương tối thiểu ứng với "cường độ lao động nhẹ nhàng nhất" (công việc giản đơn nhất), không có cụm "cường độ lao động đơn giản nhất"; còn 3 đặc trưng còn lại là chuẩn xác.`],
+      [279, `Nếu NLĐ tiếp xúc với chất độc hại nguy hiểm dưới 4h/ca thì:`, [`Không được tính phụ cấp độc hại nguy hiểm`, `Phụ cấp độc hại nguy hiểm sẽ tính cho nửa ca làm việc`, `Phụ cấp độc hại nguy hiểm sẽ tính cho một ca làm việc`, `Sẽ tính đúng với số giờ tiếp xúc với chất độc hại nguy hiểm`], 1, `Theo quy định, thời gian tiếp xúc yếu tố độc hại dưới 4 giờ trong ngày thì được tính nửa ngày (nửa ca) hưởng phụ cấp.`],
+      [280, `Mức lương tối thiểu vùng II năm 2021 do Nhà nước quy định là:`, [`3.920.000 đồng/tháng`, `3.710.000 đồng/tháng`, `3.530.000 đồng/tháng`, `3.700.000 đồng/tháng`], 0, `Theo Nghị định 90/2019/NĐ-CP (hiệu lực năm 2020–2021), lương tối thiểu vùng II là 3.920.000 đồng/tháng.`],
+      [281, `Mức lương tối thiểu vùng III năm 2021 do Nhà nước quy định là:`, [`3.250.000 đồng/tháng`, `3.430.000 đồng/tháng`, `3.400.000 đồng/tháng`, `3.340.000 đồng/tháng`], 1, `Theo Nghị định 90/2019/NĐ-CP (hiệu lực năm 2020–2021), lương tối thiểu vùng III là 3.430.000 đồng/tháng (vùng IV là 3.070.000 đ).`],
+      [283, `Căn cứ điều chỉnh tiền lương tối thiểu:`, [`Tốc độ trượt giá`, `Mức độ phát triển của nền kinh tế`, `Mức sống dân cư`, `Tất cả đáp án đều đúng`], 3, `Điều chỉnh lương tối thiểu căn cứ vào chỉ số giá tiêu dùng (trượt giá), tăng trưởng kinh tế và mức sống dân cư.`],
+      [284, `Thúc đẩy người lao động quan tâm hiệu quả làm việc thể hiện chức năng nào của tiền lương?`, [`Chức năng thước đo giá trị`, `Chức năng kích thích`, `Chức năng tái sản xuất sức lao động`, `Chức năng xã hội`], 1, `Khuyến khích NLĐ chú trọng năng suất và hiệu quả công việc là chức năng kích thích.`],
+      [285, `Tiền lương trả cho ngày nghỉ lễ 2/9 là:`, [`Tiền lương thực tế`, `Tiền lương tối thiểu`, `Tiền lương danh nghĩa`, `Tiền lương cơ sở`], 2, `Tiền lương trả cho ngày nghỉ lễ được trả bằng tiền nên là tiền lương danh nghĩa.`],
+      [286, `Tiền lương ký hợp đồng lao động là 8.000.000 đồng/tháng là:`, [`Tiền lương cơ sở của Nhà nước`, `Tiền lương tối thiểu vùng I được nhà nước quy định`, `Tiền lương thực tế người lao động nhận được`, `Tiền lương danh nghĩa`], 3, `Mức lương bằng tiền ghi trên hợp đồng lao động là tiền lương danh nghĩa.`],
+      [287, `Để tiền lương thực hiện tốt chức năng thước đo giá trị, người sử dụng lao động cần trả lương theo:`, [`Giá trị tư liệu hàng hóa, dịch vụ người lao động sinh hoạt và tiêu dùng`, `Hao phí sức lao động của người lao động`, `Mong muốn của người lao động`, `Mức lương cân bằng trên thị trường lao động`], 1, `Chức năng thước đo giá trị sức lao động đòi hỏi trả lương tương xứng với lượng hao phí sức lao động.`],
+      [288, `Để tiền lương thực hiện tốt chức năng bảo hiểm tích lũy, người sử dụng lao động cần trả lương:`, [`Thấp cho người lao động để đảm bảo tăng lợi nhuận cho doanh nghiệp`, `Vừa đủ để đáp ứng các nhu cầu tối thiểu`, `Vừa đủ để tái sản xuất sức lao động cá nhân`, `Đủ lớn để tái sản xuất sức lao động và tham gia bảo hiểm tiết kiệm`], 3, `Tiền lương phải đủ trang trải tái sản xuất sức lao động và còn dư để đóng bảo hiểm, tiết kiệm dự phòng.`],
+      [289, `Tiền lương phải được tính đúng, tính đủ …… có phân biệt theo đặc thù của các loại lao động.`, [`Lợi nhuận của doanh nghiệp`, `Doanh thu của doanh nghiệp`, `Hao phí sức lao động`, `Nhu cầu của người lao động`], 2, `Tiền lương phải tính đúng, tính đủ hao phí sức lao động theo đặc thù từng loại công việc.`],
+      [290, `Để tiền lương trả cho người lao động trong doanh nghiệp thực hiện tốt chức năng xã hội, người sử dụng lao động cần trả lương:`, [`Gắn với năng suất, chất lượng và hiệu quả công việc`, `Bằng mức lương cơ sở`, `Bằng mức lương tối thiểu`, `Theo nhu cầu của người lao động`], 0, `Trả lương công bằng gắn với năng suất, chất lượng và hiệu quả công việc giúp ổn định quan hệ lao động và xã hội.`],
+      [`291a`, `Đặc thù của tiền lương trên thị trường lao động cạnh tranh hoàn hảo:`, [`Tiền lương được xác định tại mức cân bằng trên thị trường`, `Tiền lương thường thấp hơn mức lương cân bằng trên thị trường`, `Tiền lương thường cao hơn mức lương cân bằng trên thị trường`, `Tiền lương do Chính phủ quyết định`], 0, `Trên thị trường cạnh tranh hoàn hảo, tiền lương cân bằng tại giao điểm cung – cầu lao động.`],
+      [`291b`, `Đặc điểm của tiền lương trên thị trường lao động độc quyền mua sức lao động:`, [`Tiền lương do hai bên thỏa thuận`, `Tiền lương thường cao hơn mức lương cân bằng trên thị trường`, `Tiền lương do người sử dụng lao động quyết định`, `Tiền lương được xác định thông qua cơ chế ba bên`], 2, `Trên thị trường độc quyền mua, NSDLĐ chi phối hoàn toàn và quyết định mức lương (thường thấp hơn mức cân bằng).`],
+      [292, `Đặc điểm của tiền lương trên thị trường lao động độc quyền bán sức lao động:`, [`Bằng mức lương cân bằng trên thị trường`, `Thường có xu hướng thấp hơn mức lương cân bằng do người sử dụng quyết định`, `Do Công đoàn điều chỉnh`, `Do hai bên tự thương lượng`], 2, `Trên thị trường độc quyền bán sức lao động, Công đoàn đại diện tập thể NLĐ chi phối/điều chỉnh mức lương cao hơn mức cân bằng.`],
+      [293, `Có sự tham gia của Nhà nước điều chỉnh sự sai lệch trong quá trình thương lượng về tiền lương giữa các bên là đặc trưng của thị trường lao động:`, [`Song phương`, `Cạnh tranh hoàn hảo`, `Độc quyền mua sức lao động`, `Độc quyền bán sức lao động`], 0, `Trên thị trường song phương, ngoài thương lượng hai bên còn có vai trò điều tiết của Nhà nước khi có sai lệch.`],
+      [294, `Nhà tuyển dụng định giá mức lương là đặc trưng của thị trường lao động:`, [`Song phương`, `Cạnh tranh hoàn hảo`, `Độc quyền mua sức lao động`, `Độc quyền bán sức lao động`], 2, `Thị trường độc quyền mua cho phép nhà tuyển dụng ấn định mức tiền công.`],
+      [295, `Đặc điểm của người lao động tham gia thị trường lao động độc quyền bán sức lao động là:`, [`Có vô số người lao động tham gia thị trường và hoàn toàn độc lập với nhau`, `Có vô số người tham gia thị trường và liên kết với nhau`, `Chỉ có một số ít lao động tham gia thị trường và độc lập với nhau`, `Chỉ có một số ít lao động tham gia thị trường và liên kết với nhau`], 1, `Độc quyền bán sức lao động hình thành khi đông đảo người lao động liên kết lại thành tổ chức (Công đoàn).`],
+      [296, `Trên thị trường lao động song phương chính phủ can thiệp mức tiền lương nhằm:`, [`Chỉ bảo vệ lợi ích cho người lao động`, `Chỉ bảo vệ lợi ích cho người sử dụng lao động`, `Bảo vệ lợi ích cho công đoàn`, `Bảo đảm lợi ích cho tất cả các bên tham gia thị trường`], 3, `Chính phủ đóng vai trò trọng tài trung lập nhằm hài hòa, bảo đảm lợi ích cho cả NLĐ, NSDLĐ và nền kinh tế.`],
+      [297, `Lạm phát tăng sẽ:`, [`Chắc chắn làm giảm mức sống của người lao động`, `Dẫn đến giảm tiền lương thực tế của người lao động`, `Chắc chắn làm tăng quy mô sản xuất của doanh nghiệp do giá bán hàng hóa`, `Chắc chắn làm thu hẹp sản xuất do làm tăng chi phí của doanh nghiệp`], 1, `Lạm phát làm tăng chỉ số giá cả (IG), khiến sức mua của đồng tiền giảm, dẫn đến giảm tiền lương thực tế.`],
+      [298, `Mức lương thấp nhất trong doanh nghiệp là:`, [`Mức lương cơ sở do Nhà nước quy định`, `Mức lương tối thiểu vùng do Nhà nước quy định`, `Mức lương cân bằng trên thị trường`, `Mức lương do doanh nghiệp tự xây dựng và không thấp hơn mức lương tối thiểu vùng do Nhà nước quy định`], 3, `Doanh nghiệp tự xây dựng mức lương thấp nhất trong thang bảng lương nhưng không được thấp hơn mức lương tối thiểu vùng.`],
+      [299, `Mức lương tối thiểu vùng phải:`, [`Thấp hơn hoặc bằng mức lương cơ sở`, `Cao hơn mức lương tối thiểu ngành`, `Phù hợp với mức độ phát triển kinh tế của từng vùng`, `Phù hợp với mức độ phát triển kinh tế của từng ngành`], 2, `Mức lương tối thiểu vùng được phân chia theo vùng địa lý dựa trên mức sống và trình độ phát triển kinh tế từng vùng.`],
+      [300, `Mức lương tối thiểu ngành:`, [`Thấp hơn mức lương cơ sở`, `Luôn bằng mức lương tối thiểu vùng`, `Có tính đến tốc độ phát triển kinh tế của từng ngành`, `Luôn lớn hơn mức lương tối thiểu vùng`], 2, `Mức lương tối thiểu ngành được thỏa thuận trong thỏa ước lao động tập thể ngành và tính đến đặc thù, tốc độ phát triển của từng ngành.`]
+    ];
+
+    const PAGE_SIZE = 6;
+    const EXAM_SIZE = 60;
+
+    let appState = {
+      mode: 'exam', // 'exam' | 'review'
+      examIds: [],  // array of indices into QUESTION_BANK
+      answers: { exam: {}, review: {} }, // map bankIndex -> selectedOptionIdx
+      page: { exam: 1, review: 1 },
+      filter: 'all' // 'all' | 'unanswered' | 'wrong'
+    };
+
+    let currentPage = 1;
+    let currentFilter = 'all';
+    let isReady = false;
+
+    function shuffleIndices(total) {
+      const arr = Array.from({ length: total }, (_, i) => i);
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = arr[i];
+        arr[i] = arr[j];
+        arr[j] = tmp;
+      }
+      return arr;
+    }
+
+    function ensureExamSet() {
+      if (!Array.isArray(appState.examIds) || appState.examIds.length !== EXAM_SIZE) {
+        appState.examIds = shuffleIndices(QUESTION_BANK.length).slice(0, EXAM_SIZE);
+      }
+    }
+
+    function getActiveIndices() {
+      if (appState.mode === 'exam') {
+        ensureExamSet();
+        return appState.examIds;
+      }
+      return Array.from({ length: QUESTION_BANK.length }, (_, i) => i);
+    }
+
+    function getFilteredIndices() {
+      const base = getActiveIndices();
+      const ansMap = appState.answers[appState.mode] || {};
+      if (currentFilter === 'unanswered') {
+        return base.filter(idx => ansMap[idx] === undefined);
+      }
+      if (currentFilter === 'wrong') {
+        return base.filter(idx => ansMap[idx] !== undefined && ansMap[idx] !== QUESTION_BANK[idx][3]);
+      }
+      return base;
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Ignore persistence errors silently
+      }
+    }
+
+    function switchMode(newMode) {
+      if (newMode !== 'exam' && newMode !== 'review') return;
+      appState.mode = newMode;
+      currentFilter = 'all';
+      currentPage = appState.page[newMode] || 1;
+      updateFilterButtons();
+      renderAll();
+      persistState();
+    }
+
+    function generateNewExam() {
+      appState.mode = 'exam';
+      appState.examIds = shuffleIndices(QUESTION_BANK.length).slice(0, EXAM_SIZE);
+      appState.answers.exam = {};
+      appState.page.exam = 1;
+      currentPage = 1;
+      currentFilter = 'all';
+      updateFilterButtons();
+      renderAll();
+      persistState();
+    }
+
+    function handleReset(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.classList.add('btn-danger-armed');
+        btn.textContent = 'Nhấn lần nữa để xác nhận xóa';
+        setTimeout(() => {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.classList.remove('btn-danger-armed');
+            btn.textContent = 'Làm lại chế độ hiện tại';
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.classList.remove('btn-danger-armed');
+      btn.textContent = 'Làm lại chế độ hiện tại';
+      appState.answers[appState.mode] = {};
+      appState.page[appState.mode] = 1;
+      currentPage = 1;
+      currentFilter = 'all';
+      updateFilterButtons();
+      renderAll();
+      persistState();
+    }
+
+    function setFilter(filterKey) {
+      currentFilter = filterKey;
+      currentPage = 1;
+      updateFilterButtons();
+      renderAll();
+    }
+
+    function updateFilterButtons() {
+      const ids = ['all', 'unanswered', 'wrong'];
+      ids.forEach(k => {
+        const el = document.getElementById('filter-' + k);
+        if (el) el.classList.toggle('active', currentFilter === k);
+      });
+    }
+
+    function selectAnswer(bankIdx, optIdx) {
+      if (!appState.answers[appState.mode]) {
+        appState.answers[appState.mode] = {};
+      }
+      // Allow answering if not yet answered
+      if (appState.answers[appState.mode][bankIdx] !== undefined) return;
+      appState.answers[appState.mode][bankIdx] = optIdx;
+      renderAll();
+      persistState();
+    }
+
+    function changePage(targetPage) {
+      const filtered = getFilteredIndices();
+      const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+      const clamped = Math.min(Math.max(1, targetPage), totalPages);
+      currentPage = clamped;
+      if (currentFilter === 'all') {
+        appState.page[appState.mode] = clamped;
+      }
+      renderAll();
+      persistState();
+      const quizMain = document.getElementById('quiz-main');
+      if (quizMain) quizMain.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderAll() {
+      const totalBank = QUESTION_BANK.length;
+      const bankMeta = document.getElementById('bank-meta');
+      if (bankMeta) {
+        bankMeta.textContent = `NGÂN HÀNG NLTL.DOCX (${totalBank} CÂU) • 6 CÂU / TRANG`;
+      }
+
+      const modeIndicator = document.getElementById('mode-indicator');
+      const btnExam = document.getElementById('btn-mode-exam');
+      const btnReview = document.getElementById('btn-mode-review');
+      const btnNewExam = document.getElementById('btn-new-exam');
+
+      if (appState.mode === 'exam') {
+        if (modeIndicator) modeIndicator.textContent = `CHẾ ĐỘ: ÔN THI (${EXAM_SIZE} CÂU NGẪU NHIÊN)`;
+        if (btnExam) { btnExam.classList.add('active'); btnExam.setAttribute('aria-selected', 'true'); }
+        if (btnReview) { btnReview.classList.remove('active'); btnReview.setAttribute('aria-selected', 'false'); }
+        if (btnNewExam) btnNewExam.style.display = 'inline-flex';
+      } else {
+        if (modeIndicator) modeIndicator.textContent = `CHẾ ĐỘ: ÔN TẬP (TOÀN BỘ ${totalBank} CÂU)`;
+        if (btnReview) { btnReview.classList.add('active'); btnReview.setAttribute('aria-selected', 'true'); }
+        if (btnExam) { btnExam.classList.remove('active'); btnExam.setAttribute('aria-selected', 'false'); }
+        if (btnNewExam) btnNewExam.style.display = 'none';
+      }
+
+      // Compute stats on active full set
+      const activeIds = getActiveIndices();
+      const ansMap = appState.answers[appState.mode] || {};
+      let answeredCount = 0;
+      let correctCount = 0;
+      activeIds.forEach(idx => {
+        if (ansMap[idx] !== undefined) {
+          answeredCount++;
+          if (ansMap[idx] === QUESTION_BANK[idx][3]) correctCount++;
+        }
+      });
+
+      const totalActive = activeIds.length;
+      const pctDone = totalActive > 0 ? Math.round((answeredCount / totalActive) * 100) : 0;
+      const accuracy = answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : 0;
+      const score10 = totalActive > 0 ? ((correctCount / totalActive) * 10).toFixed(1) : '0.0';
+
+      const elAns = document.getElementById('stat-answered');
+      const elPct = document.getElementById('stat-pct-done');
+      const elCor = document.getElementById('stat-correct');
+      const elAcc = document.getElementById('stat-accuracy');
+      const elSco = document.getElementById('stat-score');
+      const elFill = document.getElementById('progress-fill');
+      const elDoneSum = document.getElementById('done-summary');
+
+      if (elAns) elAns.textContent = `${answeredCount}/${totalActive}`;
+      if (elPct) elPct.textContent = `${pctDone}% hoàn thành`;
+      if (elCor) elCor.textContent = `${correctCount}`;
+      if (elAcc) elAcc.textContent = `Tỉ lệ đúng: ${accuracy}%`;
+      if (elSco) elSco.textContent = score10;
+      if (elFill) elFill.style.width = `${pctDone}%`;
+      if (elDoneSum) elDoneSum.textContent = `${answeredCount} / ${totalActive} câu`;
+
+      // Render current page questions
+      const filtered = getFilteredIndices();
+      const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+      if (currentPage > totalPages) currentPage = totalPages;
+
+      const pageSum = document.getElementById('page-summary');
+      if (pageSum) pageSum.textContent = `Trang ${currentPage} / ${totalPages}`;
+
+      const container = document.getElementById('questions-container');
+      const paginationBar = document.getElementById('pagination-bar');
+      if (!container) return;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <p>Không có câu hỏi nào phù hợp với bộ lọc hiện tại.</p>
+            <button type="button" class="btn btn-primary" onclick="setFilter('all')">Hiển thị tất cả câu hỏi</button>
+          </div>
+        `;
+        if (paginationBar) paginationBar.style.display = 'none';
+      } else {
+        if (paginationBar) paginationBar.style.display = 'flex';
+        const start = (currentPage - 1) * PAGE_SIZE;
+        const slice = filtered.slice(start, start + PAGE_SIZE);
+        const letters = ['A', 'B', 'C', 'D'];
+
+        container.innerHTML = slice.map((bankIdx, offset) => {
+          const q = QUESTION_BANK[bankIdx];
+          const [srcNum, qText, opts, correctIdx, explanation] = q;
+          const userPick = ansMap[bankIdx];
+          const isAnswered = userPick !== undefined;
+          const isCorrect = isAnswered && userPick === correctIdx;
+          const displayNum = start + offset + 1;
+
+          const cardClass = isAnswered ? (isCorrect ? 'answered-correct' : 'answered-wrong') : '';
+          const longOpt = opts.some(o => o.length > 48);
+          const gridClass = longOpt ? 'options-grid' : 'options-grid two-col';
+
+          const optsHtml = opts.map((optText, oi) => {
+            let cls = 'option-btn';
+            if (isAnswered) {
+              if (oi === correctIdx) cls += ' is-correct';
+              else if (oi === userPick) cls += ' is-wrong';
+              else cls += ' is-dimmed';
+            }
+            return `
+              <button type="button" class="${cls}" ${isAnswered ? 'disabled' : ''} onclick="selectAnswer(${bankIdx}, ${oi})">
+                <span class="option-letter">${letters[oi]}</span>
+                <span>${escapeHtml(optText)}</span>
+              </button>
+            `;
+          }).join('');
+
+          const badgeHtml = isAnswered
+            ? `<span class="q-status-badge ${isCorrect ? 'correct' : 'wrong'}">${isCorrect ? 'Chính xác' : 'Chưa đúng'}</span>`
+            : '';
+
+          const expHtml = isAnswered
+            ? `
+              <div class="explanation-box ${isCorrect ? 'correct' : 'wrong'}" role="status">
+                <div class="exp-header">${isCorrect ? 'Đáp án đúng' : `Đáp án chính xác: ${letters[correctIdx]}`}</div>
+                <p class="exp-body">${escapeHtml(explanation)}</p>
+              </div>
+            `
+            : '';
+
+          return `
+            <article class="question-card ${cardClass}" id="q-card-${bankIdx}">
+              <div class="q-header">
+                <div class="q-index-group">
+                  <span class="q-num">Câu ${displayNum}</span>
+                  <span class="q-source-id">Mã tài liệu: #${srcNum}</span>
+                </div>
+                ${badgeHtml}
+              </div>
+              <h3 class="q-text">${escapeHtml(qText)}</h3>
+              <div class="${gridClass}">
+                ${optsHtml}
+              </div>
+              ${expHtml}
+            </article>
+          `;
+        }).join('');
+      }
+
+      renderPagination(totalPages);
+      renderSidebarNav(filtered, ansMap, totalPages);
+    }
+
+    function renderPagination(totalPages) {
+      const btnPrev = document.getElementById('btn-prev');
+      const btnNext = document.getElementById('btn-next');
+      const numWrap = document.getElementById('page-numbers');
+
+      if (btnPrev) btnPrev.disabled = currentPage <= 1;
+      if (btnNext) btnNext.disabled = currentPage >= totalPages;
+      if (!numWrap) return;
+
+      const pages = [];
+      for (let p = 1; p <= totalPages; p++) {
+        if (p === 1 || p === totalPages || Math.abs(p - currentPage) <= 1) {
+          pages.push(p);
+        } else if (pages[pages.length - 1] !== '...') {
+          pages.push('...');
+        }
+      }
+
+      numWrap.innerHTML = pages.map(item => {
+        if (item === '...') return `<span class="page-ellipsis">…</span>`;
+        const active = item === currentPage ? 'active' : '';
+        return `<button type="button" class="page-num-btn ${active}" onclick="changePage(${item})" aria-label="Trang ${item}" ${item === currentPage ? 'aria-current="page"' : ''}>${item}</button>`;
+      }).join('');
+    }
+
+    function renderSidebarNav(filtered, ansMap, totalPages) {
+      const wrap = document.getElementById('sidebar-pages');
+      if (!wrap) return;
+      const pills = [];
+      for (let p = 1; p <= totalPages; p++) {
+        const start = (p - 1) * PAGE_SIZE;
+        const slice = filtered.slice(start, start + PAGE_SIZE);
+        const allDone = slice.length > 0 && slice.every(idx => ansMap[idx] !== undefined);
+        const cls = ['nav-page-pill'];
+        if (p === currentPage) cls.push('current');
+        if (allDone) cls.push('all-done');
+        pills.push(`<button type="button" class="${cls.join(' ')}" onclick="changePage(${p})" title="Trang ${p} (${slice.length} câu)">${p}</button>`);
+      }
+      wrap.innerHTML = pills.join('');
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.mode === 'exam' || saved.mode === 'review') appState.mode = saved.mode;
+            if (Array.isArray(saved.examIds) && saved.examIds.length === EXAM_SIZE) {
+              const valid = saved.examIds.every(i => Number.isInteger(i) && i >= 0 && i < QUESTION_BANK.length);
+              if (valid) appState.examIds = saved.examIds;
+            }
+            if (saved.answers && typeof saved.answers === 'object') {
+              appState.answers.exam = saved.answers.exam || {};
+              appState.answers.review = saved.answers.review || {};
+            }
+            if (saved.page && typeof saved.page === 'object') {
+              appState.page.exam = Number(saved.page.exam) || 1;
+              appState.page.review = Number(saved.page.review) || 1;
+            }
+          }
+        }
+      } catch (e) {
+        // Fallback to default state
+      }
+      ensureExamSet();
+      currentPage = appState.page[appState.mode] || 1;
+      renderAll();
+      isReady = true;
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
